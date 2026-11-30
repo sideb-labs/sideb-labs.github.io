@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SideB Labs</title>
+<meta name="description" content="SideB Remote V4: a 6-button colour remote for Volumio. User guide in Thai and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root {
+  --bg: #f3f5f8; --surface: #ffffff; --fg: #18202b; --muted: #5a6573; --line: #d9dee6;
+  --accent: #1f6fd1; --accent-soft: #e3eefb; --bezel: #1b1f25;
+  --font-display: "Chakra Petch", "IBM Plex Sans Thai", "IBM Plex Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "IBM Plex Sans Thai", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141b; --surface: #171e27; --fg: #e6ebf1; --muted: #9aa6b5; --line: #2a3441;
+    --accent: #6aa8ff; --accent-soft: #1b2a3e; --bezel: #0a0d11; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141b; --surface: #171e27; --fg: #e6ebf1; --muted: #9aa6b5; --line: #2a3441;
+  --accent: #6aa8ff; --accent-soft: #1b2a3e; --bezel: #0a0d11; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); margin: 0;
+  font-family: var(--font-body); font-size: 16px; line-height: 1.7;
+  padding: 40px max(16px, env(safe-area-inset-left, 0px)) 56px;
+}
+main { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1, h2 { font-family: var(--font-display); line-height: 1.2; margin: 0; }
+h1 { font-size: 2.4rem; }
+h2 { font-size: 1.5rem; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.product {
+  display: grid; grid-template-columns: 240px 1fr; gap: 28px; align-items: center;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px;
+}
+.screen { background: var(--bezel); border-radius: 12px; padding: 10px; width: 240px; }
+.screen img { display: block; width: 220px; height: 220px; image-rendering: pixelated; border-radius: 4px; }
+.text { display: flex; flex-direction: column; gap: 12px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.btn {
+  display: inline-block; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-weight: 600;
+  background: var(--accent); color: #fff;
+}
+.btn.alt { background: var(--accent-soft); color: var(--accent); }
+footer { font-size: 0.9rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+a { color: var(--accent); }
+@media (max-width: 620px) {
+  .product { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .links { justify-content: center; }
+  h1 { font-size: 2rem; }
+}
+</style>
+<main>
+<header>
+  <span class="eyebrow">SideB Labs</span>
+  <h1>SideB Labs</h1>
+  <p class="muted">อุปกรณ์เสริมเล็กๆ สำหรับคนฟังเพลง · Small gadgets for music listeners</p>
+</header>
+
+<section class="product">
+  <div class="screen"><img src="v4/img/th/home.png" alt="หน้าหลักของ SideB Remote V4: เพลง เกม ระบบ กำลังเล่น" width="220" height="220"></div>
+  <div class="text">
+    <h2>SideB Remote V4</h2>
+    <p>รีโมตจอสี 6 ปุ่ม สำหรับควบคุมเครื่องเล่นเพลง Volumio ผ่าน Wi-Fi ดูปกอัลบั้ม เลือกเพลง จัดคิว และเล่นเกมทายเพลงได้</p>
+    <p class="muted" lang="en">A 6-button colour remote for a Volumio music player over Wi-Fi.</p>
+    <div class="links">
+      <a class="btn" href="v4/">คู่มือภาษาไทย</a>
+      <a class="btn alt" href="v4/en/" lang="en">English guide</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © SideB Labs · อัปเดตเฟิร์มแวร์ได้จากเมนู ระบบ › บำรุงรักษา › อัปเดต ·
+  <a href="https://github.com/sideb-labs/firmware" lang="en">Firmware &amp; licences</a>
+</footer>
+</main>
+</html>

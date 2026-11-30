@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือ SideB Remote V4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* One reading column; each step pairs a real 240x240 screen capture with its text, stacked on phones */
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --fg: #18202b;
+  --muted: #5a6573;
+  --line: #d9dee6;
+  --accent: #1f6fd1;
+  --accent-soft: #e3eefb;
+  --warn: #a35a00;
+  --warn-soft: #fbefdc;
+  --bezel: #1b1f25;
+  --case: #c9ced6;
+  --case-edge: #9aa2ad;
+  --cap: #eef0f3;
+  --cap-edge: #b4bbc5;
+  --font-display: "Chakra Petch", "IBM Plex Sans Thai", "IBM Plex Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "IBM Plex Sans Thai", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "IBM Plex Sans", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141b; --surface: #171e27; --fg: #e6ebf1; --muted: #9aa6b5; --line: #2a3441;
+    --accent: #6aa8ff; --accent-soft: #1b2a3e; --warn: #f0b35c; --warn-soft: #33270f;
+    --bezel: #0a0d11; --case: #3a424d; --case-edge: #5a6472; --cap: #616b78; --cap-edge: #7d8794; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141b; --surface: #171e27; --fg: #e6ebf1; --muted: #9aa6b5; --line: #2a3441;
+  --accent: #6aa8ff; --accent-soft: #1b2a3e; --warn: #f0b35c; --warn-soft: #33270f;
+  --bezel: #0a0d11; --case: #3a424d; --case-edge: #5a6472; --cap: #616b78; --cap-edge: #7d8794; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.8;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px; margin: 0;
+}
+main { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.25; text-wrap: balance; margin: 0; }
+h1 { font-size: 2.2rem; font-weight: 700; }
+h2 { font-size: 1.55rem; font-weight: 600; display: flex; gap: 12px; align-items: baseline; }
+h2 .n { font-family: var(--font-mono); font-size: 0.95rem; color: var(--accent); font-weight: 500; }
+h3 { font-size: 1.12rem; font-weight: 600; }
+p { margin: 0; }
+section { display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 16px; }
+.lede { color: var(--muted); max-width: 64ch; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+header { display: flex; flex-direction: column; gap: 12px; }
+code, kbd { font-family: var(--font-mono); font-size: 0.9em; }
+kbd { background: var(--accent-soft); color: var(--accent); border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+.scr-t { font-family: var(--font-mono); font-size: 0.9em; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+nav.toc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; }
+nav.toc ol { margin: 8px 0 0; padding-left: 1.6em; columns: 2 230px; column-gap: 32px; }
+nav.toc a { color: var(--fg); text-decoration: none; }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--accent); text-decoration: underline; }
+
+.overview { display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: start; }
+.overview > * { min-width: 0; }
+.remote svg { width: 100%; max-width: 260px; height: auto; display: block; margin: 0 auto; }
+.remote .case { fill: var(--case); stroke: var(--case-edge); stroke-width: 2; }
+.remote .key { fill: var(--cap); stroke: var(--cap-edge); stroke-width: 1.5; }
+.remote .ring { fill: var(--cap); stroke: var(--cap-edge); stroke-width: 1.5; }
+.remote .glass { fill: var(--bezel); }
+.remote .lbl { font-family: var(--font-mono); font-size: 9px; fill: var(--fg); }
+.remote .lblm { font-family: var(--font-mono); font-size: 8px; fill: var(--muted); }
+.remote .sym { fill: var(--fg); }
+
+.press-types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.press-types div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.press-types b { font-family: var(--font-display); display: block; }
+.press-types span { color: var(--muted); font-size: 0.92rem; }
+
+.step { display: grid; grid-template-columns: 256px 1fr; gap: 24px; align-items: start; padding-block: 18px; border-top: 1px solid var(--line); }
+.step > * { min-width: 0; }
+.step .txt { display: flex; flex-direction: column; gap: 8px; }
+.step .num { font-family: var(--font-mono); color: var(--accent); font-size: 0.85rem; }
+.shot { background: var(--bezel); border-radius: 10px; padding: 8px; width: 256px; max-width: 100%; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 1; image-rendering: pixelated; border-radius: 2px; }
+.cap { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+.shots figure { margin: 0; min-width: 0; }
+.shots .shot { width: 100%; }
+.shots figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+
+.phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.phone { background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 14px 12px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; font-size: 0.9rem; }
+.phone .bar { height: 4px; width: 40%; margin: 0 auto 6px; background: var(--line); border-radius: 2px; }
+.phone .row { border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; overflow-wrap: anywhere; }
+.phone .row.hi { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.phone .btn { background: var(--accent); color: var(--surface); border-radius: 6px; padding: 6px 8px; text-align: center; font-weight: 600; }
+.phone .lbl { color: var(--muted); font-size: 0.8rem; }
+.phone .cap2 { font-family: var(--font-display); font-weight: 600; }
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 0.95rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-display); font-weight: 600; background: var(--accent-soft); }
+tr:last-child td { border-bottom: 0; }
+td.k { white-space: nowrap; font-weight: 600; }
+
+.note { background: var(--accent-soft); border-radius: 8px; padding: 12px 16px; }
+.warn { background: var(--warn-soft); border-radius: 8px; padding: 12px 16px; }
+.warn b { color: var(--warn); }
+ul.plain { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
+.faq { display: flex; flex-direction: column; gap: 14px; }
+.faq div { border-left: 3px solid var(--line); padding-left: 14px; }
+.faq b { font-family: var(--font-display); display: block; }
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 16px; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 1.75rem; }
+  .overview, .step { grid-template-columns: 1fr; }
+  .shot { margin: 0 auto; }
+  .press-types, .phones { grid-template-columns: 1fr; }
+  .shots { grid-template-columns: repeat(2, 1fr); }
+}
+@media print {
+  body { background: #fff; padding: 0; }
+  main { gap: 28px; }
+  .step, .shots figure, table, .phone { break-inside: avoid; }
+  nav.toc { break-after: page; }
+}
+.lang { font-size: 0.95rem; color: var(--muted); }
+.lang b { color: var(--fg); }
+</style>
+<main>
+<header>
+  <span class="eyebrow">SideB Labs · SideB Remote V4 · สำหรับเฟิร์มแวร์ 1.1.x ขึ้นไป</span>
+  <span class="lang"><b>ไทย</b> · <a href="en/" hreflang="en" lang="en">English</a></span>
+  <h1>คู่มือการใช้งาน SideB Remote V4</h1>
+  <p class="lede">รีโมตจอสี 6 ปุ่ม สำหรับควบคุมเครื่องเล่นเพลง Volumio ผ่าน Wi-Fi คู่มือนี้อธิบายการเปิดใช้ครั้งแรก การตั้งค่า Wi-Fi ด้วยมือถือ การเลือกเครื่อง Volumio ทุกหน้าจอและทุกปุ่ม เกม 2 เกม การอัปเดตเฟิร์มแวร์ และแบตเตอรี่ ภาพทั้งหมดถ่ายจากหน้าจอรีโมตจริง ชื่อเพลง ตัวเลข และปกอัลบั้มเป็นเพียงตัวอย่าง</p>
+</header>
+
+<nav class="toc" aria-label="สารบัญ">
+  <span class="eyebrow">สารบัญ</span>
+  <ol>
+    <li><a href="#remote">ตัวเครื่องและปุ่ม</a></li>
+    <li><a href="#first">เปิดใช้ครั้งแรก</a></li>
+    <li><a href="#wifi">ตั้งค่า Wi-Fi ด้วยมือถือ</a></li>
+    <li><a href="#player">เลือกเครื่อง Volumio</a></li>
+    <li><a href="#home">หน้าหลัก</a></li>
+    <li><a href="#playing">หน้าเล่นเพลง</a></li>
+    <li><a href="#volume">ปรับเสียงและปิดเสียง</a></li>
+    <li><a href="#music">เพลง: เลือกและเล่น</a></li>
+    <li><a href="#services">บริการสตรีมเพลง</a></li>
+    <li><a href="#games">เกม</a></li>
+    <li><a href="#system">ระบบ</a></li>
+    <li><a href="#update">อัปเดตเฟิร์มแวร์</a></li>
+    <li><a href="#battery">แบตเตอรี่ การชาร์จ และการพักเครื่อง</a></li>
+    <li><a href="#held">กดปุ่มค้างตอนเปิดเครื่อง</a></li>
+    <li><a href="#trouble">แก้ปัญหา</a></li>
+  </ol>
+</nav>
+
+<!-- 01 -->
+<section id="remote">
+  <h2><span class="n">01</span>ตัวเครื่องและปุ่ม</h2>
+  <div class="overview">
+    <div class="remote">
+      <svg viewBox="-44 0 284 520" role="img" aria-label="ด้านหน้า SideB Remote V4: จอสีด้านบน วงแหวนปุ่ม ขึ้น ลง ซ้าย ขวา และ OK ตรงกลาง ปุ่มเมนูด้านล่าง ช่อง USB-C ที่มุมซ้ายบน และสวิตช์แบตด้านซ้ายข้างปุ่มลง">
+        <rect class="case" x="30" y="6" width="180" height="508" rx="34"/>
+        <rect class="glass" x="50" y="40" width="140" height="140" rx="8"/>
+        <text class="lblm" x="120" y="116" text-anchor="middle" fill="#8b95a3">240 × 240</text>
+        <rect class="glass" x="25" y="52" width="10" height="30" rx="5"/>
+        <text class="lblm" x="21" y="70" text-anchor="end">USB-C</text>
+        <circle class="ring" cx="120" cy="290" r="70"/>
+        <path class="sym" d="M120 232 l9 12 h-18z"/>
+        <path class="sym" d="M120 348 l9 -12 h-18z"/>
+        <path class="sym" d="M62 290 l12 -9 v18z"/>
+        <path class="sym" d="M178 290 l-12 -9 v18z"/>
+        <circle class="key" cx="120" cy="290" r="28"/>
+        <text class="lbl" x="120" y="294" text-anchor="middle">OK</text>
+        <text class="lblm" x="120" y="214" text-anchor="middle">ขึ้น</text>
+        <text class="lblm" x="120" y="374" text-anchor="middle">ลง</text>
+        <text class="lblm" x="44" y="268" text-anchor="start">ซ้าย</text>
+        <text class="lblm" x="196" y="268" text-anchor="end">ขวา</text>
+        <rect class="key" x="90" y="392" width="60" height="30" rx="15"/>
+        <path class="sym" d="M108 401 h24 v2.5 h-24z M108 406 h24 v2.5 h-24z M108 411 h24 v2.5 h-24z"/>
+        <text class="lblm" x="120" y="440" text-anchor="middle">เมนู</text>
+        <rect class="glass" x="26" y="334" width="8" height="22" rx="3"/>
+        <rect x="27" y="336" width="6" height="8" rx="1.5" fill="#c9ced6"/>
+        <text class="lblm" x="21" y="342" text-anchor="end">สวิตช์</text>
+        <text class="lblm" x="21" y="353" text-anchor="end">แบต</text>
+      </svg>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="table-wrap">
+        <table>
+          <tr><th>ปุ่ม</th><th>ใช้ทำอะไร</th></tr>
+          <tr><td class="k">ขึ้น / ลง</td><td>ปรับเสียงที่หน้าเล่นเพลง เลื่อนขึ้นลงในรายการและเมนู</td></tr>
+          <tr><td class="k">ซ้าย / ขวา</td><td>เพลงก่อนหน้า / ถัดไป ข้ามตามตัวอักษร A–Z หรือทีละหน้าในรายการ เลือก ใช่ / ไม่</td></tr>
+          <tr><td class="k">OK</td><td>เล่น / หยุด เปิดหรือเล่นรายการที่เลือก ยืนยัน</td></tr>
+          <tr><td class="k">เมนู</td><td>เปิดรายการแหล่งเพลง กลับหน้าเล่นเพลง ปิดเมนู</td></tr>
+          <tr><td class="k">เมนู (กดค้าง)</td><td>ไปหน้าหลัก ได้จากทุกหน้า</td></tr>
+        </table>
+      </div>
+      <h3>วิธีกด 3 แบบ</h3>
+      <div class="press-types">
+        <div><b>กด</b><span>กดแล้วปล่อย</span></div>
+        <div><b>กดค้าง</b><span>กดไว้ประมาณ 1 วินาที</span></div>
+        <div><b>กดรัว</b><span>กดเร็วๆ หลายครั้ง เลื่อนรายการได้หลายแถว</span></div>
+      </div>
+      <p class="note">ตอนจอดับ การกดครั้งแรกแค่เปิดจอ ไม่ส่งคำสั่งไปที่ Volumio พอจอติดแล้วปุ่มจะทำงานตามปกติ</p>
+      <p>ด้านซ้ายของเครื่อง: ช่อง <b>USB-C</b> สำหรับชาร์จอยู่ที่มุมบน และ<b>สวิตช์แบต</b>เล็กๆ อยู่ข้างปุ่มลง (ดู <a href="#first">เปิดใช้ครั้งแรก</a>)</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="first">
+  <h2><span class="n">02</span>เปิดใช้ครั้งแรก</h2>
+  <p>รีโมตไม่มีปุ่มเปิดปิด กดปุ่มไหนก็ได้เพื่อปลุกเครื่อง และเครื่องจะพักเองเมื่อไม่ได้ใช้ ตอนส่งของ แบตจะถูกตัดไว้ด้วยสวิตช์เลื่อนเล็กๆ ด้านซ้ายของเครื่อง</p>
+  <div class="step">
+    <div><div class="shot"><img src="img/th/charging.png" alt="หน้ากำลังชาร์จ: ไอคอนแบตพร้อมสายฟ้า ประมาณ 100% กดปุ่มอีกครั้งเพื่อเปิดใช้งาน" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <span class="num">ขั้นที่ 1</span>
+      <h3>เปิดสวิตช์แบตและชาร์จ</h3>
+      <p>ก่อนใช้ครั้งแรก ใช้ปลายคลิปหนีบกระดาษเลื่อนสวิตช์เล็กๆ ด้านซ้ายของเครื่อง (ข้างปุ่มลง) ไปที่ตำแหน่งเปิด เพื่อต่อแบต ทำครั้งเดียวเท่านั้น</p>
+      <p>รีโมตส่งถึงมือคุณพร้อมแบตบางส่วน ก่อนใช้ครั้งแรกให้ชาร์จจนแบตเต็ม (ดู <a href="#battery">แบตเตอรี่</a>) ถ้าปลุกเครื่องตอนเสียบสายอยู่ จะขึ้นหน้า <span class="scr-t">กำลังชาร์จ</span> บอกระดับแบต กดปุ่มไหนก็ได้เพื่อเริ่มใช้งาน</p>
+      <p class="warn"><b>ถ้าสวิตช์แบตปิดอยู่ แบตจะไม่ชาร์จ</b> ถ้าเสียบสายแล้วจอไม่ติดเลย ให้เช็คสวิตช์ก่อน</p>
+    </div>
+  </div>
+  <div class="step">
+    <div><div class="shot"><img src="img/th/boot-wifi.png" alt="หน้ากำลังต่อ Wi-Fi พร้อมสาเหตุที่เครื่องเริ่มและแรงดันแบตด้านล่าง" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <span class="num">ขั้นที่ 2</span>
+      <h3>เครื่องเริ่มทำงาน</h3>
+      <p>โลโก้ SideB ขึ้นก่อน แล้วตามด้วย <span class="scr-t">กำลังต่อ Wi-Fi...</span> บรรทัดล่างบอกสาเหตุที่เครื่องเริ่มทำงานและแรงดันแบต</p>
+      <p>รีโมตใหม่ยังไม่มี Wi-Fi ที่จำไว้ จึงเปิดหน้า<b>ตั้งค่า Wi-Fi</b> ทันที ทำตามหัวข้อถัดไป</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section id="wifi">
+  <h2><span class="n">03</span>ตั้งค่า Wi-Fi ด้วยมือถือ</h2>
+  <p>ทำครั้งเดียว รีโมตจะจำ Wi-Fi ไว้และต่อเองครั้งต่อไป อัปเดตเฟิร์มแวร์แล้วค่านี้ยังอยู่</p>
+  <div class="step">
+    <div><div class="shot"><img src="img/th/wifi-setup.png" alt="หน้าตั้งค่า Wi-Fi: ต่อ Wi-Fi SideB-Setup รหัส (ซ่อนไว้ในภาพนี้) แล้วเปิด 192.168.4.1 เมนู: ยกเลิก" width="240" height="240" loading="lazy"></div>
+      <p class="cap">รหัสในภาพนี้ซ่อนไว้ รีโมตของคุณจะแสดงรหัส 8 หลักของเครื่องเอง</p></div>
+    <div class="txt">
+      <h3>หน้าตั้งค่า</h3>
+      <p>รีโมตจะเปิด Wi-Fi ของตัวเองชื่อ <b>SideB-Setup</b> บนจอแสดงรหัสผ่าน (8 หลัก แต่ละเครื่องไม่ซ้ำกัน) และที่อยู่ของหน้าตั้งค่า</p>
+      <p><kbd>เมนู</kbd> ยกเลิกการตั้งค่า แล้วรีโมตรีสตาร์ตกลับไปใช้ Wi-Fi เดิม รีโมตใหม่ที่ยังไม่เคยตั้ง Wi-Fi จะยกเลิกไม่ได้</p>
+    </div>
+  </div>
+  <div class="phones">
+    <div class="phone">
+      <div class="bar"></div>
+      <span class="cap2">1. ต่อ Wi-Fi ของรีโมต</span>
+      <span class="lbl">การตั้งค่า › Wi-Fi</span>
+      <div class="row">Home-WiFi</div>
+      <div class="row hi">SideB-Setup</div>
+      <div class="row">Neighbor-5G</div>
+      <span class="lbl">ใส่รหัสที่แสดงบนจอรีโมต</span>
+    </div>
+    <div class="phone">
+      <div class="bar"></div>
+      <span class="cap2">2. เปิดหน้าตั้งค่า</span>
+      <span class="lbl">จะเปิดขึ้นมาเอง หรือเข้า 192.168.4.1</span>
+      <div class="btn">Configure WiFi</div>
+      <div class="row">Info</div>
+      <div class="row">Exit</div>
+    </div>
+    <div class="phone">
+      <div class="bar"></div>
+      <span class="cap2">3. เลือก Wi-Fi บ้าน ใส่รหัส</span>
+      <div class="row hi">Home-WiFi</div>
+      <span class="lbl">Password</span>
+      <div class="row">••••••••</div>
+      <div class="btn">Save</div>
+    </div>
+  </div>
+  <ul class="plain">
+    <li>ถ้าหน้าตั้งค่าไม่เปิดขึ้นมาเอง ให้เปิดเบราว์เซอร์แล้วเข้า <code>192.168.4.1</code></li>
+    <li>มือถือบางรุ่นจะเตือนว่า Wi-Fi นี้ไม่มีอินเทอร์เน็ต ให้เลือกต่อไว้</li>
+    <li>กด <b>Save</b> แล้ว รีโมตจะต่อ Wi-Fi บ้าน ถ้ารหัสผิดหรือหาวงไม่เจอ หัวข้อจะเป็นสีแดง (เช่น <span class="scr-t">ต่อไม่ได้: Home-WiFi</span>) และหน้าตั้งค่ายังเปิดอยู่ให้ลองใหม่</li>
+    <li>รีโมตใช้ได้กับ <b>Wi-Fi 2.4 GHz เท่านั้น</b> ถ้าเราเตอร์เปิดแค่ 5 GHz จะต่อไม่ได้</li>
+    <li>รีโมตจำได้ทีละ 1 วง ตั้งวงใหม่แล้ววงเดิมจะถูกแทนที่</li>
+    <li>ถ้าไม่มีใครตั้งค่าให้เสร็จภายใน 5 นาที รีโมตจะรีสตาร์ต</li>
+  </ul>
+</section>
+
+<!-- 04 -->
+<section id="player">
+  <h2><span class="n">04</span>เลือกเครื่อง Volumio</h2>
+  <p>พอต่อ Wi-Fi ได้แล้ว รีโมตจะค้นหาเครื่อง Volumio ในเครือข่ายเดียวกันเอง ไม่ต้องพิมพ์ชื่อหรือ IP</p>
+  <div class="step">
+    <div><div class="shot"><img src="img/th/volumio-notfound.png" alt="หน้าไม่พบ Volumio: ลองใหม่ใน 5 วิ OK: เกม เมนู: หน้าหลัก" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <span class="num">ขั้นที่ 1</span>
+      <h3>ค้นหา</h3>
+      <p>รีโมตค้นหาเครื่อง Volumio ถ้าเจอเครื่องที่จำไว้ จะต่อเองโดยไม่ถาม แล้วขึ้นหน้าเล่นเพลง</p>
+      <p>ถ้าไม่เจอเครื่องไหนเลย จะขึ้น <span class="scr-t">ไม่พบ Volumio</span> (ตามภาพ) และค้นหาใหม่ทุก 5 วินาที ให้เช็คว่า Volumio เปิดอยู่และอยู่ในเครือข่ายเดียวกับรีโมต ระหว่างนี้กด <kbd>OK</kbd> เพื่อเล่นเกม หรือ <kbd>เมนู</kbd> เพื่อไปหน้าหลักได้ เช่น เล่น Music Blaster รอไปก่อน</p>
+    </div>
+  </div>
+  <div class="step">
+    <div><div class="shot"><img src="img/th/select-volumio.png" alt="รายการเลือก Volumio: Volumio4 และค้นหาใหม่" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <span class="num">ขั้นที่ 2</span>
+      <h3>เลือกเครื่อง</h3>
+      <p>รายการนี้ขึ้นเมื่อยังไม่เคยเลือกเครื่อง เมื่อหาเครื่องที่จำไว้ไม่เจอ หรือเมื่อเลือก <b>เลือก Volumio</b> ในเมนูระบบ</p>
+      <ul class="plain">
+        <li><kbd>ขึ้น</kbd> / <kbd>ลง</kbd> เลื่อน</li>
+        <li><kbd>OK</kbd> หรือ <kbd>ขวา</kbd> เลือกเครื่องที่ไฮไลต์ รีโมตจะจำเครื่องนี้ไว้</li>
+        <li><b>ค้นหาใหม่</b> (แถวสุดท้าย) ค้นหาในเครือข่ายอีกครั้ง <kbd>เมนู</kbd> กระโดดไปแถวนี้</li>
+      </ul>
+      <p>ชื่อบนแถบด้านบนของทุกหน้าคือเครื่อง Volumio ที่ต่ออยู่</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section id="home">
+  <h2><span class="n">05</span>หน้าหลัก</h2>
+  <div class="step">
+    <div><div class="shot"><img src="img/th/home.png" alt="หน้าหลัก 4 ช่อง: เพลง เกม ระบบ กำลังเล่น" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <p><b>กด <kbd>เมนู</kbd> ค้าง</b> ได้จากทุกหน้า เพื่อเปิดหน้าหลัก มี 4 ช่อง:</p>
+      <div class="table-wrap">
+        <table>
+          <tr><td class="k">เพลง</td><td>แหล่งเพลงของคุณ: รายการโปรด เพลย์ลิสต์ ห้องสมุดดนตรี TIDAL และอื่นๆ (<a href="#music">หัวข้อ 08</a>)</td></tr>
+          <tr><td class="k">เกม</td><td>Music Quest, Music Blaster และเปิดปิดเสียงเกม (<a href="#games">หัวข้อ 10</a>)</td></tr>
+          <tr><td class="k">ระบบ</td><td>ควบคุม วิธีใช้ ตัวเลือก และบำรุงรักษา (<a href="#system">หัวข้อ 11</a>)</td></tr>
+          <tr><td class="k">กำลังเล่น</td><td>กลับหน้าเล่นเพลง</td></tr>
+        </table>
+      </div>
+      <p>เลื่อนด้วยปุ่มลูกศรทั้ง 4 เปิดด้วย <kbd>OK</kbd> ย้อนกลับด้วย <kbd>เมนู</kbd></p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section id="playing">
+  <h2><span class="n">06</span>หน้าเล่นเพลง</h2>
+  <div class="step">
+    <div><div class="shot"><img src="img/th/playing.png" alt="หน้าเล่นเพลงที่มีปกอัลบั้มเต็มจอ ชื่อเพลง ศิลปิน และเวลา" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <h3>บนหน้าจอมีอะไรบ้าง</h3>
+      <p>ปกอัลบั้ม ชื่อเพลงและศิลปิน เวลาที่เล่นไปและเวลาทั้งหมด และแถบความคืบหน้าที่ขอบล่างสุด ชื่อยาวจะเลื่อนวิ่ง แสดงชื่อเพลงไทย ญี่ปุ่น และจีนส่วนใหญ่ได้</p>
+      <p>ตั้งรูปแบบปกได้ที่ <b>ระบบ › ตัวเลือก › ปก</b>: เต็มจอ (ตามภาพ) ใหญ่ เล็ก หรือปิด</p>
+      <p>เมื่อ Volumio ส่งข้อความมา เช่น เพิ่มเพลงเข้าคิวแล้ว หรือเกิดข้อผิดพลาด ข้อความจะขึ้นแสดงในหน้าจอชั่วครู่</p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>ปุ่ม</th><th>กด</th><th>กดค้าง</th></tr>
+      <tr><td class="k">ขึ้น / ลง</td><td>เพิ่ม / ลดเสียงครั้งละ 5</td><td>ขึ้น: ดูคิวเพลง · ลง: หน้าอัลบั้มที่เล่นอยู่</td></tr>
+      <tr><td class="k">ซ้าย / ขวา</td><td>เพลงก่อนหน้า / ถัดไป</td><td>ถอย / เดินหน้า 10 วินาที</td></tr>
+      <tr><td class="k">OK</td><td>เล่น / หยุด</td><td>ปิด / เปิดเสียง</td></tr>
+      <tr><td class="k">เมนู</td><td>รายการแหล่งเพลง</td><td>หน้าหลัก</td></tr>
+    </table>
+  </div>
+  <div class="step">
+    <div><div class="shot"><img src="img/th/queue.png" alt="คิวเพลงทับบนปก เพลงที่เล่นอยู่เป็นแถบไฮไลต์" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <h3>คิวเพลง</h3>
+      <p>กด <kbd>ขึ้น</kbd> ค้างที่หน้าเล่นเพลง (หรือ ระบบ › ควบคุม › คิวเพลง) เพลงที่เล่นอยู่มีเครื่องหมาย ▶</p>
+      <ul class="plain">
+        <li><kbd>ขึ้น</kbd> / <kbd>ลง</kbd> เลื่อน <kbd>ซ้าย</kbd> / <kbd>ขวา</kbd> เลื่อนทีละหน้า</li>
+        <li><kbd>OK</kbd> เล่นเพลงที่เลือก</li>
+        <li><kbd>เมนู</kbd> หรือกด <kbd>ขึ้น</kbd> ค้าง เพื่อปิด ถ้าไม่กดอะไร 10 วินาทีจะปิดเอง</li>
+      </ul>
+    </div>
+  </div>
+  <div class="step">
+    <div><div class="shot"><img src="img/th/album.png" alt="หน้าอัลบั้ม: ปก ชื่ออัลบั้ม ศิลปิน จำนวนเพลง เล่นทั้งหมด และรายชื่อเพลง" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <h3>อัลบั้มที่เล่นอยู่</h3>
+      <p>กด <kbd>ลง</kbd> ค้างที่หน้าเล่นเพลง เพื่อเปิดอัลบั้มของเพลงที่เล่นอยู่: ปก ศิลปิน จำนวนเพลง <b>เล่นทั้งหมด</b> และทุกเพลงในอัลบั้ม ใช้ได้กับเพลงในคลังของคุณ (NAS หรือ USB) ส่วน TIDAL วิทยุออนไลน์ และ AirPlay จะขึ้น <span class="scr-t">เปิดอัลบั้มไม่ได้</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section id="volume">
+  <h2><span class="n">07</span>ปรับเสียงและปิดเสียง</h2>
+  <div class="shots">
+    <figure><div class="shot"><img src="img/th/volume.png" alt="กล่องระดับเสียงแสดง 45 พร้อมแถบระดับ" width="240" height="240" loading="lazy"></div><figcaption>ขึ้น / ลง: กล่องระดับเสียง</figcaption></figure>
+    <figure><div class="shot"><img src="img/th/mute.png" alt="กล่องระดับเสียงรูปลำโพงขีดฆ่า ขอบสีแดง" width="240" height="240" loading="lazy"></div><figcaption>กด OK ค้าง: ปิดเสียง</figcaption></figure>
+    <figure><div class="shot"><img src="img/th/volume-disabled.png" alt="กล่องระดับเสียง: ปรับเสียงไม่ได้ Volumio ปิดการปรับเสียง" width="240" height="240" loading="lazy"></div><figcaption>Volumio ปิดการปรับเสียงไว้</figcaption></figure>
+  </div>
+  <ul class="plain">
+    <li>ที่หน้าเล่นเพลง <kbd>ขึ้น</kbd> และ <kbd>ลง</kbd> ปรับเสียงครั้งละ 5 กล่องระดับเสียงแสดงค่าใหม่แล้วปิดเอง</li>
+    <li>กด <kbd>OK</kbd> ค้างเพื่อปิดเสียง กล่องจะเป็นสีแดง กดค้างอีกครั้งหรือปรับเสียงเพื่อเปิดเสียง</li>
+    <li>ถ้าขึ้น <span class="scr-t">ปรับเสียงไม่ได้</span> แปลว่าเครื่อง Volumio ปิดการปรับเสียงไว้ (Mixer Type เป็น <b>None</b>) มักตั้งแบบนี้เมื่อใช้ DAC หรือแอมป์ที่มีปุ่มปรับเสียงของตัวเอง ถ้าต้องการปรับเสียงจากรีโมต ให้ตั้งใน Volumio ที่ Settings › Playback Options › Mixer Type เป็น <b>Software</b> (หรือ <b>Hardware</b> ถ้า DAC รองรับ)</li>
+  </ul>
+</section>
+
+<!-- 08 -->
+<section id="music">
+  <h2><span class="n">08</span>เพลง: เลือกและเล่น</h2>
+  <p>กด <kbd>เมนู</kbd> ที่หน้าเล่นเพลง หรือเลือก <b>เพลง</b> ที่หน้าหลัก รายการแรกคือแหล่งเพลงของคุณ แต่ละแหล่งมีไอคอนของตัวเอง บริการออนไลน์ เช่น TIDAL ใช้ไอคอนตัวโน้ต</p>
+  <div class="shots">
+    <figure><div class="shot"><img src="img/th/music-sources.png" alt="รายการแหล่งเพลง: รายการโปรด เพลย์ลิสต์ ห้องสมุดดนตรี ประเภท Media Servers" width="240" height="240" loading="lazy"></div><figcaption>แหล่งเพลง</figcaption></figure>
+    <figure><div class="shot"><img src="img/th/music-sources2.png" alt="ท้ายรายการแหล่งเพลง: ล่าสุด 100 เว็บวิทยุ TIDAL หน้าหลัก" width="240" height="240" loading="lazy"></div><figcaption>แถวสุดท้ายไปหน้าหลัก</figcaption></figure>
+    <figure><div class="shot"><img src="img/th/browse-albums.png" alt="รายการอัลบั้มพร้อมปก ใต้ชื่อมี TIDAL - โฟลเดอร์" width="240" height="240" loading="lazy"></div><figcaption>รายการแบบมีปก</figcaption></figure>
+    <figure><div class="shot"><img src="img/th/album-tidal.png" alt="หน้าอัลบั้มจาก TIDAL: ปก ศิลปิน 10 เพลง เล่นทั้งหมด" width="240" height="240" loading="lazy"></div><figcaption>หน้าอัลบั้ม</figcaption></figure>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>ปุ่ม</th><th>กด</th><th>กดค้าง</th></tr>
+      <tr><td class="k">ขึ้น / ลง</td><td>เลื่อนทีละแถว (กดรัวเลื่อนหลายแถว)</td><td>เลื่อนเร็วขึ้นเรื่อยๆ</td></tr>
+      <tr><td class="k">ซ้าย / ขวา</td><td>ข้ามไปตัวอักษร A–Z ก่อนหน้า / ถัดไป (หรือทีละหน้า)</td><td>ซ้าย: ย้อนกลับ 1 ชั้น · ขวา: ดูปก</td></tr>
+      <tr><td class="k">OK</td><td>เปิดโฟลเดอร์ หรือเล่นรายการนั้น (แทนที่คิวเดิม)</td><td>เล่นทั้งโฟลเดอร์ · ที่เพลง: ใส่เพลงนั้นเข้าคิว</td></tr>
+      <tr><td class="k">เมนู</td><td>กลับหน้าเล่นเพลง</td><td>หน้าหลัก</td></tr>
+    </table>
+  </div>
+  <div class="step">
+    <div><div class="shot"><img src="img/th/browse-peek.png" alt="ปกอัลบั้มขนาดใหญ่ ชื่ออัลบั้มอยู่ใต้ปก" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <h3>ดูปก</h3>
+      <p>กด <kbd>ขวา</kbd> ค้างที่อัลบั้มหรือโฟลเดอร์ เพื่อดูปกขนาดใหญ่โดยไม่ต้องเปิด กดปุ่มไหนก็ได้เพื่อปิด ถ้าตั้ง <b>ระบบ › ตัวเลือก › ดูปก: อัตโนมัติ</b> ปกจะขึ้นเองเมื่อหยุดที่โฟลเดอร์สักครู่ (ใช้กับรายการแบบข้อความเท่านั้น)</p>
+      <p><b>ระบบ › ตัวเลือก › รายการ</b> สลับระหว่างรายการแบบมีปก (ตามภาพด้านบน) กับรายการแบบข้อความที่เลื่อนได้เร็วกว่า</p>
+    </div>
+  </div>
+  <h3>ในหน้าอัลบั้ม</h3>
+  <ul class="plain">
+    <li><kbd>OK</kbd> ที่ <b>เล่นทั้งหมด</b> เล่นทั้งอัลบั้ม <kbd>OK</kbd> ที่เพลงไหน เล่นอัลบั้มตั้งแต่เพลงนั้น</li>
+    <li>กด <kbd>OK</kbd> ค้างที่เพลง ใส่เฉพาะเพลงนั้นต่อท้ายคิว กด <kbd>OK</kbd> ค้างที่ <b>เล่นทั้งหมด</b> ใส่ทั้งอัลบั้มต่อท้ายคิว</li>
+    <li>รายการโปรดและเพลย์ลิสต์จะใส่เข้าคิวทีละเพลง เพลงแรกจึงเริ่มเล่นได้ทันที</li>
+  </ul>
+  <p class="note">เพื่อไม่ให้ Volumio ทำงานหนัก การกด <kbd>OK</kbd> ที่ชั้นบนสุดของห้องสมุดดนตรีหรือที่ NAS ทั้งก้อนจะไม่เล่นเพลงเป็นพันๆ เพลงพร้อมกัน ส่วนชั้นแรกของโฟลเดอร์แชร์ (เช่น <i>MyMusic</i>) รีโมตจะถาม <span class="scr-t">เล่นทั้งหมด?</span> ก่อน และบอกจำนวนโฟลเดอร์และเพลงในนั้น</p>
+</section>
+
+<!-- 09 -->
+<section id="services">
+  <h2><span class="n">09</span>บริการสตรีมเพลง</h2>
+  <p>รีโมตแสดงและควบคุมทุกอย่างที่ Volumio เล่นอยู่ บริการต่างๆ มาจาก plugin ของ Volumio สิ่งที่ใช้ได้จึงขึ้นกับ Volumio ทดสอบแล้วกับ Volumio 3 (เวอร์ชัน 3.8 ขึ้นไป) และ Volumio 4 ส่วน Volumio 3 เวอร์ชันเก่ากว่านี้น่าจะใช้ได้ แต่ยังไม่ได้ทดสอบ</p>
+  <div class="table-wrap">
+    <table>
+      <tr><th>บริการ</th><th>บนรีโมต</th><th>หมายเหตุ</th></tr>
+      <tr><td class="k">TIDAL</td><td>เลือกเพลง เล่น ปก หน้าเล่นเพลง</td><td>ต้องสมัคร TIDAL และใช้ plugin TIDAL ของ Volumio (อยู่ใน MyVolumio)</td></tr>
+      <tr><td class="k">TIDAL Connect</td><td>หน้าเล่นเพลง ปก เล่น / หยุด ถัดไป / ก่อนหน้า ปรับเสียง</td><td>เริ่มเล่นจากแอป TIDAL ในมือถือ ใช้เฉพาะ TIDAL Connect ของ Volumio เอง ถ้ามี TIDAL Connect ตัวอื่นติดตั้งอยู่ในเครื่องเดียวกัน ข้อมูลเพลงจะไม่มาที่รีโมต</td></tr>
+      <tr><td class="k">Spotify</td><td>หน้าเล่นเพลง ปก เล่น / หยุด ถัดไป / ก่อนหน้า ปรับเสียง</td><td>ใช้ได้กับ plugin <b>Spotify Soloist Connect</b> และ Spotify Premium ต้องสร้าง API key ของตัวเอง (ฟรี) ที่เว็บนักพัฒนาของ Spotify เริ่มเล่นจากแอป Spotify ตอนนี้ plugin Spotify มาตรฐานของ Volumio เล่นไม่ได้กับหลายบัญชี เพราะ Spotify เปลี่ยนระบบ</td></tr>
+      <tr><td class="k">AirPlay</td><td>หน้าเล่นเพลง เล่น / หยุด</td><td>Volumio หาปกจากชื่ออัลบั้ม ปกจึงมักไม่ขึ้นหรือเป็นภาพทั่วไป เป็นข้อจำกัดของ Volumio</td></tr>
+      <tr><td class="k">วิทยุออนไลน์</td><td>เลือกสถานี เล่น ชื่อสถานี</td><td>แสดงรูปแบบสตรีมแทนเวลาเพลง</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="games">
+  <h2><span class="n">10</span>เกม</h2>
+  <div class="step">
+    <div><div class="shot"><img src="img/th/games.png" alt="หน้าเกม: Music Quest, Music Blaster, เสียง: เปิด, กลับ" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <p>หน้าหลัก › <b>เกม</b> มี 2 เกม และ <b>เสียง</b> สำหรับเปิดปิดเสียงเกม รีโมตจำค่านี้ไว้</p>
+      <p>ทั้งสองเกม กด <kbd>เมนู</kbd> ระหว่างเล่นเพื่อเปิด<b>ตัวเลือก</b> (เล่นต่อ รอบใหม่ ออก) ที่หน้าจบเกม กด <kbd>เมนู</kbd> เพื่อออกจากเกม</p>
+    </div>
+  </div>
+  <h3>Music Quest: ทายชื่อเพลง</h3>
+  <div class="shots">
+    <figure><div class="shot"><img src="img/th/quest-play.png" alt="Music Quest: แผ่นเสียง ศิลปิน ผิด 0 / 6 ช่องตัวอักษรว่าง และวงล้อตัวอักษร" width="240" height="240" loading="lazy"></div><figcaption>เริ่มรอบใหม่</figcaption></figure>
+    <figure><div class="shot"><img src="img/th/quest-mid.png" alt="Music Quest ทายถูกตัว E 2 ตัว" width="240" height="240" loading="lazy"></div><figcaption>ทายถูกบางตัวแล้ว</figcaption></figure>
+    <figure><div class="shot"><img src="img/th/quest-won.png" alt="ทายถูก: ปก April In Paris สีเขียว ผิด 0 ครั้ง ปุ่มเล่นเพลงนี้ และเพลงถัดไป" width="240" height="240" loading="lazy"></div><figcaption>ทายถูก</figcaption></figure>
+    <figure><div class="shot"><img src="img/th/quest-lost.png" alt="ทายไม่ทัน: เฉลย QUARTIER LATIN ตัวแดงบนแผ่นสีเข้ม" width="240" height="240" loading="lazy"></div><figcaption>ทายไม่ทัน: เฉลย</figcaption></figure>
+  </div>
+  <ul class="plain">
+    <li>รีโมตสุ่มเพลงจากคิวของ Volumio แสดงชื่อศิลปินและช่องว่างตามจำนวนตัวอักษรของชื่อเพลง ทายชื่อเพลงทีละตัวอักษร</li>
+    <li><kbd>ซ้าย</kbd> / <kbd>ขวา</kbd> หมุนวงล้อตัวอักษร (กดค้างหมุนเร็ว) <kbd>ขึ้น</kbd> / <kbd>ลง</kbd> ข้ามทีละ 5 ตัว <kbd>OK</kbd> ทายตัวอักษรในกรอบ</li>
+    <li>ทายผิดหนึ่งครั้ง แผ่นเสียงจะหลุดไปหนึ่งชิ้น ผิดครบ 6 ครั้งถือว่าแพ้ แล้วจะเฉลยเป็นตัวสีแดง</li>
+    <li>จบรอบแล้ว เลือก <b>เล่นเพลงนี้</b> เพื่อฟังเพลงนั้น หรือ <b>เพลงถัดไป</b></li>
+    <li>ต้องมีเพลงชื่อภาษาอังกฤษอยู่ในคิว ถ้าขึ้น <span class="scr-t">ไม่มีเพลงที่ทายได้</span> ให้ใส่อัลบั้มเข้าคิวก่อน</li>
+  </ul>
+  <h3>Music Blaster: ยิงโน้ตที่ตกลงมา</h3>
+  <div class="shots">
+    <figure><div class="shot"><img src="img/th/blaster-pick.png" alt="เลือกธีมและระดับ: ธีม สุ่ม ง่าย ปกติ ยาก พร้อมคะแนนสูงสุด" width="240" height="240" loading="lazy"></div><figcaption>เลือกธีมและระดับ</figcaption></figure>
+    <figure><div class="shot"><img src="img/th/blaster-play.png" alt="ฉาก Music Blaster มีโน้ตตกลงมาและลำโพงด้านล่าง" width="240" height="240" loading="lazy"></div><figcaption>ระหว่างเล่น</figcaption></figure>
+    <figure><div class="shot"><img src="img/th/blaster-options.png" alt="กล่องเลือก: เล่นต่อ เกมใหม่ ออก" width="240" height="240" loading="lazy"></div><figcaption>เมนู: ตัวเลือก</figcaption></figure>
+    <figure><div class="shot"><img src="img/th/blaster-over.png" alt="จบเกม: คะแนน สูงสุด ด่าน ปุ่มเล่นอีก และออก" width="240" height="240" loading="lazy"></div><figcaption>จบเกม</figcaption></figure>
+  </div>
+  <ul class="plain">
+    <li>แถวบนสุดเลือกธีมด้วย <kbd>ซ้าย</kbd> / <kbd>ขวา</kbd> แล้วเลือกระดับด้วย <kbd>ขึ้น</kbd> / <kbd>ลง</kbd> และเริ่มด้วย <kbd>OK</kbd>:
+      <ul class="plain">
+        <li><b>ง่าย</b>: 5 ชีวิต (โน้ตตกช้า)</li>
+        <li><b>ปกติ</b>: 3 ชีวิต (โน้ตตกความเร็วปานกลาง)</li>
+        <li><b>ยาก</b>: 3 ชีวิต (โน้ตตกเร็ว) คะแนน × 1.5</li>
+      </ul></li>
+    <li><kbd>ซ้าย</kbd> / <kbd>ขวา</kbd> เลื่อนลำโพง <kbd>OK</kbd> ยิง (กดค้างยิงต่อเนื่อง)</li>
+    <li>โน้ตขาว: ยิง 1 นัด ได้ 10 แต้ม โน้ตเขียว (คู่): ยิง 2 นัด ได้ 25 แต้ม โน้ตแดง: ห้ามยิง โดนแล้วเสียชีวิต โน้ตที่หลุดถึงพื้นเสียชีวิต (ระดับง่าย: หัก 5 แต้มแทน)</li>
+    <li>รีโมตเก็บคะแนนสูงสุดของแต่ละระดับไว้ Music Blaster เล่นได้แม้ไม่มีเครื่อง Volumio</li>
+  </ul>
+</section>
+
+<!-- 11 -->
+<section id="system">
+  <h2><span class="n">11</span>ระบบ</h2>
+  <div class="step">
+    <div><div class="shot"><img src="img/th/system.png" alt="หน้าระบบ: ควบคุม วิธีใช้ ตัวเลือก บำรุงรักษา" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <p>หน้าหลัก › <b>ระบบ</b> มี 4 กลุ่ม ในทุกรายการ: <kbd>ขึ้น</kbd> / <kbd>ลง</kbd> เลือก <kbd>OK</kbd> ตกลง <kbd>เมนู</kbd> ย้อนกลับ</p>
+    </div>
+  </div>
+  <div class="shots">
+    <figure><div class="shot"><img src="img/th/sys-control.png" alt="ควบคุม: ระดับเสียง คิวเพลง ล้างคิว ออก" width="240" height="240" loading="lazy"></div><figcaption>ควบคุม</figcaption></figure>
+    <figure><div class="shot"><img src="img/th/sys-options.png" alt="ตัวเลือก: ปก: เต็มจอ ดูปก: ค้างขวา รายการ: มีปก ออก" width="240" height="240" loading="lazy"></div><figcaption>ตัวเลือก</figcaption></figure>
+    <figure><div class="shot"><img src="img/th/sys-maint.png" alt="บำรุงรักษา: ข้อมูลเครื่อง อัปเดต ตั้งค่า Wi-Fi เลือก Volumio รีบูต Volumio ปิด Volumio" width="240" height="240" loading="lazy"></div><figcaption>บำรุงรักษา</figcaption></figure>
+    <figure><div class="shot"><img src="img/th/help-now.png" alt="วิธีใช้: หน้าเล่นเพลง ภาพปุ่มพร้อมหน้าที่" width="240" height="240" loading="lazy"></div><figcaption>วิธีใช้</figcaption></figure>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>กลุ่ม</th><th>รายการ</th><th>ทำอะไร</th></tr>
+      <tr><td class="k">ควบคุม</td><td>ระดับเสียง</td><td>เปิดกล่องระดับเสียง</td></tr>
+      <tr><td></td><td>คิวเพลง</td><td>ดูคิวเพลง (เหมือนกด ขึ้น ค้างที่หน้าเล่นเพลง)</td></tr>
+      <tr><td></td><td>ล้างคิว</td><td>ลบเพลงทั้งหมดในคิวของ Volumio (ถามก่อน)</td></tr>
+      <tr><td class="k">วิธีใช้</td><td>—</td><td>หนึ่งหน้าต่อหนึ่งหน้าจอ: ภาพปุ่มก่อน แล้วกด <kbd>ลง</kbd> เพื่อดูปุ่มที่กดค้าง <kbd>ซ้าย</kbd> / <kbd>ขวา</kbd> เปลี่ยนหน้า เป็นภาษาไทยเมื่อตั้ง Volumio เป็นภาษาไทย</td></tr>
+      <tr><td class="k">ตัวเลือก</td><td>ปก</td><td>ปกที่หน้าเล่นเพลง: เต็มจอ ใหญ่ เล็ก หรือปิด</td></tr>
+      <tr><td></td><td>ดูปก</td><td>ดูปกในรายการ: ค้างขวา หรืออัตโนมัติ</td></tr>
+      <tr><td></td><td>รายการ</td><td>รายการแบบมีปก หรือแบบข้อความ</td></tr>
+      <tr><td class="k">บำรุงรักษา</td><td>ข้อมูลเครื่อง</td><td>เฟิร์มแวร์ แบต Wi-Fi สัญญาณ IP และ ID ของรีโมต</td></tr>
+      <tr><td></td><td>อัปเดต</td><td>ตรวจเฟิร์มแวร์ใหม่ (<a href="#update">หัวข้อ 12</a>)</td></tr>
+      <tr><td></td><td>ตั้งค่า Wi-Fi</td><td>ต่อ Wi-Fi วงใหม่ (<a href="#wifi">หัวข้อ 03</a>)</td></tr>
+      <tr><td></td><td>เลือก Volumio</td><td>เปลี่ยนไปใช้เครื่อง Volumio เครื่องอื่น (<a href="#player">หัวข้อ 04</a>)</td></tr>
+      <tr><td></td><td>รีบูต / ปิด Volumio</td><td>รีสตาร์ตหรือปิด<b>เครื่อง Volumio</b> ไม่ใช่รีโมต</td></tr>
+    </table>
+  </div>
+  <div class="step">
+    <div><div class="shot"><img src="img/th/info.png" alt="ข้อมูลเครื่อง: เฟิร์มแวร์ แบตเตอรี่ Wi-Fi สัญญาณ IP ID ชื่อ Wi-Fi และ IP ซ่อนไว้ในภาพนี้" width="240" height="240" loading="lazy"></div>
+      <p class="cap">ชื่อ Wi-Fi และ IP ในภาพนี้ซ่อนไว้</p></div>
+    <div class="txt">
+      <h3>ข้อมูลเครื่อง</h3>
+      <p>แรงดันแบต ชื่อ Wi-Fi และขีดสัญญาณ IP ของรีโมต และ <b>ID</b> (4 ตัวอักษร) กรุณาแจ้ง ID นี้เมื่อติดต่อฝ่ายบริการ</p>
+      <p>บรรทัดล่างยืนยันว่ารีโมตได้รับใบอนุญาตจาก SideB Labs กดปุ่มไหนก็ได้เพื่อออก</p>
+    </div>
+  </div>
+  <div class="step">
+    <div><div class="shot"><img src="img/th/shutdown-volumio.png" alt="ยืนยัน: ปิด Volumio? Volumio4 ปุ่มใช่และไม่ เลือกไม่อยู่" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <h3>การยืนยัน</h3>
+      <p>ปิด Volumio, รีบูต, ล้างคิว, อัปเดต, ตั้งค่า Wi-Fi และเลือก Volumio จะถามก่อนทุกครั้ง โดยเริ่มที่ <b>ไม่</b> กดพลาดครั้งเดียวจึงไม่เกิดอะไรขึ้น</p>
+      <ul class="plain">
+        <li><kbd>ซ้าย</kbd> / <kbd>ขวา</kbd> เลือก ใช่ หรือ ไม่</li>
+        <li><kbd>OK</kbd> ยืนยันคำตอบที่เลือก</li>
+        <li><kbd>เมนู</kbd> ยกเลิกทันที ไม่กดอะไร 10 วินาทีถือว่า ไม่</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section id="update">
+  <h2><span class="n">12</span>อัปเดตเฟิร์มแวร์</h2>
+  <p>SideB Labs ออกเฟิร์มแวร์ใหม่เป็นระยะ รีโมตดาวน์โหลดผ่าน Wi-Fi เมื่อคุณสั่งเท่านั้น และไม่ติดตั้งอะไรถ้าคุณไม่ยืนยัน</p>
+  <div class="step">
+    <div><div class="shot"><img src="img/th/update-confirm.png" alt="อัปเดต: ตรวจอัปเดต? รีโมตจะรีสตาร์ตก่อน ใช่ / ไม่" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <ol class="plain">
+        <li>ระบบ › บำรุงรักษา › <b>อัปเดต</b> แล้วกด <kbd>ซ้าย</kbd> (ใช่) และ <kbd>OK</kbd> รีโมตจะรีสตาร์ตเพื่อตรวจ เพื่อให้มีหน่วยความจำพอสำหรับการดาวน์โหลดแบบปลอดภัย</li>
+        <li>ถ้ามีเวอร์ชันใหม่ จะถาม <span class="scr-t">ติดตั้ง 1.1.2?</span> พร้อมข้อความสั้นๆ ให้เลือก ใช่</li>
+        <li>แถบความคืบหน้าแสดงการดาวน์โหลด วางรีโมตไว้ใกล้เราเตอร์</li>
+        <li>รีโมตรีสตาร์ตด้วยเฟิร์มแวร์ใหม่ ค่าที่ตั้งไว้ Wi-Fi และเครื่อง Volumio ที่จำไว้ยังอยู่ครบ</li>
+      </ol>
+    </div>
+  </div>
+  <div class="step">
+    <div><div class="shot"><img src="img/th/update-uptodate.png" alt="เป็นรุ่นล่าสุด เวอร์ชัน 1.1.1 กำลังรีสตาร์ต" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <p><span class="scr-t">เป็นรุ่นล่าสุด</span>: เครื่องเป็นเวอร์ชันล่าสุดแล้ว รีโมตจะรีสตาร์ตแล้วกลับมาใช้งานตามปกติ</p>
+      <p><span class="scr-t">ตรวจอัปเดตไม่ได้</span>: ไม่มีอินเทอร์เน็ต หรือต่อเซิร์ฟเวอร์ไม่ได้ ลองใหม่ภายหลัง</p>
+      <p class="note">ทุกอัปเดตมีลายเซ็นของ SideB Labs และตรวจก่อนติดตั้งทุกครั้ง ถ้าดาวน์โหลดไม่ครบหรือไฟล์ถูกแก้ไข จะไม่ติดตั้ง และใช้เฟิร์มแวร์เดิมต่อ</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section id="battery">
+  <h2><span class="n">13</span>แบตเตอรี่ การชาร์จ และการพักเครื่อง</h2>
+  <h3>การชาร์จ</h3>
+  <ul class="plain">
+    <li>ชาร์จทางช่อง <b>USB-C</b> ที่มุมซ้ายบน ใช้หัวชาร์จ USB 5V ที่ได้มาตรฐาน มอก. คอมพิวเตอร์ หรือพาวเวอร์แบงก์ กับสาย USB-A to USB-C คุณภาพดี</li>
+    <li>ใช้สาย USB ที่รับส่งข้อมูลได้ สายที่ชาร์จได้อย่างเดียวหรือสายราคาถูกมาก ทำให้เครื่องรีสตาร์ตตอนเสียบสายได้ง่ายกว่า</li>
+    <li>ก่อนใช้ครั้งแรก ชาร์จจนไอคอนแบตขึ้นเครื่องหมายถูก (เต็ม) แล้วถอดสาย</li>
+    <li>สวิตช์แบตด้านซ้ายต้องเปิดอยู่ ไม่อย่างนั้นแบตจะไม่ชาร์จ</li>
+    <li>ระหว่างชาร์จ ไอคอนแบตบนแถบด้านบนจะเติมขึ้นเรื่อยๆ และมีสายฟ้าสีเหลือง เมื่อเต็มจะขึ้นเครื่องหมายถูก</li>
+    <li>เสียบสายชาร์จระหว่างใช้งาน รีโมตอาจรีสตาร์ต 1 ครั้ง แล้วต่อใหม่และกลับมาหน้าเดิมเอง เป็นเรื่องปกติ</li>
+  </ul>
+  <div class="step">
+    <div><div class="shot"><img src="img/th/charging.png" alt="หน้ากำลังชาร์จ" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <h3>หน้ากำลังชาร์จ</h3>
+      <p>ถ้าปลุกรีโมตที่พักอยู่ตอนเสียบสาย จะขึ้นหน้า <span class="scr-t">กำลังชาร์จ</span> สักครู่แล้วพักต่อ ถ้าจะใช้งาน ให้กดปุ่มไหนก็ได้ระหว่างที่หน้านี้ขึ้นอยู่</p>
+      <p>เปอร์เซ็นต์ระหว่างชาร์จเป็นค่าประมาณ (<b>~</b>) เพราะตอนเสียบสายแรงดันแบตจะอ่านได้สูงกว่าจริง</p>
+    </div>
+  </div>
+  <h3>จอดับและการพักเครื่อง</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>ไม่ได้กดปุ่มนาน</th><th>เกิดอะไรขึ้น</th><th>วิธีปลุก</th></tr>
+      <tr><td class="k">30 วินาที</td><td>จอดับ ยังต่อ Volumio อยู่</td><td>กดปุ่มไหนก็ได้ 1 ครั้ง จอจะติด</td></tr>
+      <tr><td class="k">2 นาที</td><td>พักเครื่องแบบเบา ปิด Wi-Fi เพื่อประหยัดแบต</td><td>กดปุ่มไหนก็ได้ ต่อใหม่ใน 2–3 วินาที</td></tr>
+      <tr><td class="k">3 นาที</td><td>พักเครื่องแบบลึก</td><td>กดปุ่มไหนก็ได้ เครื่องเริ่มใหม่ในไม่กี่วินาที</td></tr>
+    </table>
+  </div>
+  <p>การกดเพื่อปลุกแค่เปิดจอ ไม่ส่งคำสั่งไปที่ Volumio จึงไม่เผลอข้ามเพลงหรือหยุดเพลง ถ้าต่อ Volumio ไม่ได้ รีโมตก็จะพักหลัง 2 นาทีเช่นกัน ไม่ค้นหาไปจนแบตหมด</p>
+  <h3>ระดับแบต</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>แรงดัน</th><th>บนหน้าจอ</th></tr>
+      <tr><td class="k">4.08 V ขึ้นไป</td><td>100%</td></tr>
+      <tr><td class="k">ต่ำกว่า 3.4 V</td><td>ไอคอนแบตกะพริบ ควรชาร์จ</td></tr>
+      <tr><td class="k">ต่ำกว่า 3.3 V</td><td>แถบด้านบนขึ้น <span class="scr-t">Low battery</span> ประมาณ 30 วินาทีต่อมารีโมตจะพักเพื่อถนอมแบต</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 14 -->
+<section id="held">
+  <h2><span class="n">14</span>กดปุ่มค้างตอนเปิดเครื่อง</h2>
+  <p>ใช้เมื่อเข้าเมนูไม่ได้ กดปุ่มค้างไว้ตอนรีโมตเริ่มทำงานจากสภาพไม่มีไฟ (เปิดสวิตช์แบต หรือรีสตาร์ตหลังแบตหมด) และกดค้างไว้จนข้อความขึ้น</p>
+  <div class="table-wrap">
+    <table>
+      <tr><th>กดค้าง</th><th>ผล</th><th>เหมือนกับ</th></tr>
+      <tr><td class="k">ขึ้น</td><td>เปิดหน้าตั้งค่า Wi-Fi ทันที ไม่ลองต่อวงที่จำไว้ ใช้เมื่อเปลี่ยนรหัส Wi-Fi บ้าน</td><td>ระบบ › บำรุงรักษา › ตั้งค่า Wi-Fi</td></tr>
+      <tr><td class="k">ซ้าย</td><td>แสดงรายการเครื่อง Volumio ทุกครั้ง แม้จะจำเครื่องไว้แล้ว</td><td>ระบบ › บำรุงรักษา › เลือก Volumio</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 15 -->
+<section id="trouble">
+  <h2><span class="n">15</span>แก้ปัญหา</h2>
+  <div class="step">
+    <div><div class="shot"><img src="img/th/wifi-notfound.png" alt="หน้าไม่พบ Wi-Fi ชื่อ Wi-Fi ซ่อนไว้ OK: เกม เมนู: หน้าหลัก" width="240" height="240" loading="lazy"></div></div>
+    <div class="faq">
+      <div><b>"ไม่พบ Wi-Fi" หลังรีสตาร์ต</b>รีโมตต่อ Wi-Fi ที่จำไว้ไม่ได้ภายใน 15 วินาที จะลองใหม่ทุก 20 วินาที และส่วนใหญ่จะต่อได้เอง ถ้าต่อไม่ได้เลย ให้เช็คว่าเราเตอร์เปิดอยู่และมี 2.4 GHz หรือตั้งค่า Wi-Fi ใหม่ (หัวข้อ 03)</div>
+      <div><b>"ไม่พบ Volumio"</b>เครื่อง Volumio อาจปิดอยู่ กำลังเปิดเครื่อง หรืออยู่คนละเครือข่าย รีโมตค้นหาใหม่ทุก 5 วินาที ถ้าเปลี่ยนเครื่อง Volumio ใหม่ ให้ใช้ เลือก Volumio</div>
+    </div>
+  </div>
+  <div class="faq">
+    <div><b>"ปรับเสียงไม่ได้"</b>Mixer Type ของ Volumio ตั้งเป็น None ดูหัวข้อ 07</div>
+    <div><b>ขึ้น "รอสักครู่..." นาน</b>รีโมตกำลังรอ Volumio เครื่องที่ช้าหรือคิวที่ยาวมากอาจใช้เวลาหลายวินาที ลอง ระบบ › ควบคุม › ล้างคิว</div>
+    <div><b>เล่น TIDAL Connect ได้แต่รีโมตไม่แสดงอะไร</b>อาจมี TIDAL Connect ตัวอื่น (เช่น ตัวที่ติดตั้งเอง) ทำงานอยู่ในเครื่อง Volumio เดียวกัน ให้ลบออก แล้วใช้ TIDAL Connect ของ Volumio อย่างเดียว</div>
+    <div><b>Spotify เล่นไม่ได้</b>ตอนนี้ plugin Spotify มาตรฐานของ Volumio เล่นไม่ได้กับหลายบัญชี ให้ใช้ plugin Spotify Soloist Connect กับ Spotify Premium (หัวข้อ 09)</div>
+    <div><b>AirPlay ไม่มีปก</b>Volumio หาปก AirPlay จากชื่ออัลบั้ม และมักหาไม่เจอ เป็นข้อจำกัดของ Volumio</div>
+    <div><b>กดปุ่มแล้วไม่มีอะไรเกิดขึ้น</b>ถ้าจอดับอยู่ การกดครั้งแรกแค่เปิดจอ ให้กดอีกครั้ง ถ้ารีโมตพักอยู่ รอ 2–3 วินาทีให้ต่อ Wi-Fi ก่อน</div>
+    <div><b>รีโมตไม่ชาร์จหรือจอไม่ติดเลย</b>เช็คสวิตช์แบตด้านซ้ายของเครื่อง และใช้สาย USB-A to USB-C ที่รับส่งข้อมูลได้</div>
+    <div><b>จอขึ้น "ไม่มีใบอนุญาต"</b>ใบอนุญาตของรีโมตหายไป ติดต่อ SideB Labs พร้อมแจ้ง ID ที่แสดงบนจอ</div>
+  </div>
+</section>
+
+<footer>SideB Remote V4 โดย SideB Labs · สำหรับเฟิร์มแวร์ 1.1.x ขึ้นไป · ภาพในคู่มือถ่ายจากหน้าจอรีโมตจริง ชื่อเครื่อง ชื่อเพลง และตัวเลขเป็นเพียงตัวอย่าง · สัญญาอนุญาตของซอฟต์แวร์ที่ใช้: ดู <a href="https://github.com/sideb-labs/firmware/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a></footer>
+</main>
+</html>

@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SideB Remote V4 guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* One reading column; each step pairs a real 240x240 screen capture with its text, stacked on phones */
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --fg: #18202b;
+  --muted: #5a6573;
+  --line: #d9dee6;
+  --accent: #1f6fd1;
+  --accent-soft: #e3eefb;
+  --warn: #a35a00;
+  --warn-soft: #fbefdc;
+  --bezel: #1b1f25;
+  --case: #c9ced6;
+  --case-edge: #9aa2ad;
+  --cap: #eef0f3;
+  --cap-edge: #b4bbc5;
+  --font-display: "Chakra Petch", "IBM Plex Sans", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "IBM Plex Sans", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141b; --surface: #171e27; --fg: #e6ebf1; --muted: #9aa6b5; --line: #2a3441;
+    --accent: #6aa8ff; --accent-soft: #1b2a3e; --warn: #f0b35c; --warn-soft: #33270f;
+    --bezel: #0a0d11; --case: #3a424d; --case-edge: #5a6472; --cap: #616b78; --cap-edge: #7d8794; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141b; --surface: #171e27; --fg: #e6ebf1; --muted: #9aa6b5; --line: #2a3441;
+  --accent: #6aa8ff; --accent-soft: #1b2a3e; --warn: #f0b35c; --warn-soft: #33270f;
+  --bezel: #0a0d11; --case: #3a424d; --case-edge: #5a6472; --cap: #616b78; --cap-edge: #7d8794; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.7;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 64px; margin: 0;
+}
+main { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.25; text-wrap: balance; margin: 0; }
+h1 { font-size: 2.2rem; font-weight: 700; }
+h2 { font-size: 1.55rem; font-weight: 600; display: flex; gap: 12px; align-items: baseline; }
+h2 .n { font-family: var(--font-mono); font-size: 0.95rem; color: var(--accent); font-weight: 500; }
+h3 { font-size: 1.12rem; font-weight: 600; }
+p { margin: 0; }
+section { display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 16px; }
+.lede { color: var(--muted); max-width: 64ch; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+header { display: flex; flex-direction: column; gap: 12px; }
+code, kbd { font-family: var(--font-mono); font-size: 0.9em; }
+kbd { background: var(--accent-soft); color: var(--accent); border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+.scr-t { font-family: var(--font-mono); font-size: 0.9em; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+nav.toc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; }
+nav.toc ol { margin: 8px 0 0; padding-left: 1.6em; columns: 2 230px; column-gap: 32px; }
+nav.toc a { color: var(--fg); text-decoration: none; }
+nav.toc a:hover, nav.toc a:focus-visible { color: var(--accent); text-decoration: underline; }
+
+.overview { display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: start; }
+.overview > * { min-width: 0; }
+.remote svg { width: 100%; max-width: 260px; height: auto; display: block; margin: 0 auto; }
+.remote .case { fill: var(--case); stroke: var(--case-edge); stroke-width: 2; }
+.remote .key { fill: var(--cap); stroke: var(--cap-edge); stroke-width: 1.5; }
+.remote .ring { fill: var(--cap); stroke: var(--cap-edge); stroke-width: 1.5; }
+.remote .glass { fill: var(--bezel); }
+.remote .lbl { font-family: var(--font-mono); font-size: 9px; fill: var(--fg); }
+.remote .lblm { font-family: var(--font-mono); font-size: 8px; fill: var(--muted); }
+.remote .sym { fill: var(--fg); }
+
+.press-types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.press-types div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+.press-types b { font-family: var(--font-display); display: block; }
+.press-types span { color: var(--muted); font-size: 0.92rem; }
+
+.step { display: grid; grid-template-columns: 256px 1fr; gap: 24px; align-items: start; padding-block: 18px; border-top: 1px solid var(--line); }
+.step > * { min-width: 0; }
+.step .txt { display: flex; flex-direction: column; gap: 8px; }
+.step .num { font-family: var(--font-mono); color: var(--accent); font-size: 0.85rem; }
+.shot { background: var(--bezel); border-radius: 10px; padding: 8px; width: 256px; max-width: 100%; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 1; image-rendering: pixelated; border-radius: 2px; }
+.cap { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+.shots figure { margin: 0; min-width: 0; }
+.shots .shot { width: 100%; }
+.shots figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+
+.phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.phone { background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 14px 12px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; font-size: 0.9rem; }
+.phone .bar { height: 4px; width: 40%; margin: 0 auto 6px; background: var(--line); border-radius: 2px; }
+.phone .row { border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; overflow-wrap: anywhere; }
+.phone .row.hi { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.phone .btn { background: var(--accent); color: var(--surface); border-radius: 6px; padding: 6px 8px; text-align: center; font-weight: 600; }
+.phone .lbl { color: var(--muted); font-size: 0.8rem; }
+.phone .cap2 { font-family: var(--font-display); font-weight: 600; }
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; font-size: 0.95rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-display); font-weight: 600; background: var(--accent-soft); }
+tr:last-child td { border-bottom: 0; }
+td.k { white-space: nowrap; font-weight: 600; }
+
+.note { background: var(--accent-soft); border-radius: 8px; padding: 12px 16px; }
+.warn { background: var(--warn-soft); border-radius: 8px; padding: 12px 16px; }
+.warn b { color: var(--warn); }
+ul.plain { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; }
+.faq { display: flex; flex-direction: column; gap: 14px; }
+.faq div { border-left: 3px solid var(--line); padding-left: 14px; }
+.faq b { font-family: var(--font-display); display: block; }
+footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 16px; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 1.75rem; }
+  .overview, .step { grid-template-columns: 1fr; }
+  .shot { margin: 0 auto; }
+  .press-types, .phones { grid-template-columns: 1fr; }
+  .shots { grid-template-columns: repeat(2, 1fr); }
+}
+@media print {
+  body { background: #fff; padding: 0; }
+  main { gap: 28px; }
+  .step, .shots figure, table, .phone { break-inside: avoid; }
+  nav.toc { break-after: page; }
+}
+.lang { font-size: 0.95rem; color: var(--muted); }
+.lang b { color: var(--fg); }
+</style>
+<main>
+<header>
+  <span class="eyebrow">SideB Labs · SideB Remote V4 · For firmware 1.1.x or later</span>
+  <span class="lang"><a href="../" hreflang="th" lang="th">ไทย</a> · <b>English</b></span>
+  <h1>SideB Remote V4 user guide</h1>
+  <p class="lede">A 6-button colour remote that controls a Volumio music player over Wi-Fi. This guide covers the first start, Wi-Fi setup with a phone, choosing your Volumio player, every screen and every button, the two games, firmware updates and the battery. All pictures are real screen captures from the remote. Track names, numbers and covers are examples.</p>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <span class="eyebrow">Contents</span>
+  <ol>
+    <li><a href="#remote">The remote and its buttons</a></li>
+    <li><a href="#first">First start</a></li>
+    <li><a href="#wifi">Wi-Fi setup with a phone</a></li>
+    <li><a href="#player">Choosing your Volumio player</a></li>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#playing">Now playing</a></li>
+    <li><a href="#volume">Volume and mute</a></li>
+    <li><a href="#music">Music: browsing and playing</a></li>
+    <li><a href="#services">Streaming services</a></li>
+    <li><a href="#games">Games</a></li>
+    <li><a href="#system">System</a></li>
+    <li><a href="#update">Firmware updates</a></li>
+    <li><a href="#battery">Battery, charging and sleep</a></li>
+    <li><a href="#held">Buttons held at power-on</a></li>
+    <li><a href="#trouble">Troubleshooting</a></li>
+  </ol>
+</nav>
+
+<!-- 01 -->
+<section id="remote">
+  <h2><span class="n">01</span>The remote and its buttons</h2>
+  <div class="overview">
+    <div class="remote">
+      <svg viewBox="-36 0 276 520" role="img" aria-label="Front of the SideB Remote V4: colour screen at the top, a round key ring with Up, Down, Left, Right and OK in the middle, the Menu key below it. USB-C at the top-left corner, the battery slide switch on the left side next to the Down key.">
+        <rect class="case" x="30" y="6" width="180" height="508" rx="34"/>
+        <rect class="glass" x="50" y="40" width="140" height="140" rx="8"/>
+        <text class="lblm" x="120" y="116" text-anchor="middle" fill="#8b95a3">240 × 240</text>
+        <!-- USB-C on the left edge near the top corner -->
+        <rect class="glass" x="25" y="52" width="10" height="30" rx="5"/>
+        <text class="lblm" x="21" y="70" text-anchor="end">USB-C</text>
+        <circle class="ring" cx="120" cy="290" r="70"/>
+        <path class="sym" d="M120 232 l9 12 h-18z"/>
+        <path class="sym" d="M120 348 l9 -12 h-18z"/>
+        <path class="sym" d="M62 290 l12 -9 v18z"/>
+        <path class="sym" d="M178 290 l-12 -9 v18z"/>
+        <circle class="key" cx="120" cy="290" r="28"/>
+        <text class="lbl" x="120" y="294" text-anchor="middle">OK</text>
+        <text class="lblm" x="120" y="214" text-anchor="middle">Up</text>
+        <text class="lblm" x="120" y="374" text-anchor="middle">Down</text>
+        <text class="lblm" x="44" y="268" text-anchor="start">Left</text>
+        <text class="lblm" x="196" y="268" text-anchor="end">Right</text>
+        <rect class="key" x="90" y="392" width="60" height="30" rx="15"/>
+        <path class="sym" d="M108 401 h24 v2.5 h-24z M108 406 h24 v2.5 h-24z M108 411 h24 v2.5 h-24z"/>
+        <text class="lblm" x="120" y="440" text-anchor="middle">Menu</text>
+        <!-- battery slide switch on the left side, level with Down -->
+        <rect class="glass" x="26" y="334" width="8" height="22" rx="3"/>
+        <rect x="27" y="336" width="6" height="8" rx="1.5" fill="#c9ced6"/>
+        <text class="lblm" x="21" y="342" text-anchor="end">battery</text>
+        <text class="lblm" x="21" y="353" text-anchor="end">switch</text>
+      </svg>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="table-wrap">
+        <table>
+          <tr><th>Key</th><th>Main use</th></tr>
+          <tr><td class="k">Up / Down</td><td>Volume on Now playing; move up and down in lists and menus</td></tr>
+          <tr><td class="k">Left / Right</td><td>Previous / next track; jump A–Z or a page in lists; choose Yes / No</td></tr>
+          <tr><td class="k">OK</td><td>Play / pause; open or play the selected item; confirm</td></tr>
+          <tr><td class="k">Menu</td><td>Open the music sources; back to Now playing; close a menu</td></tr>
+          <tr><td class="k">Menu (hold)</td><td>Home, from any screen</td></tr>
+        </table>
+      </div>
+      <h3>Three ways to press</h3>
+      <div class="press-types">
+        <div><b>Press</b><span>Press and release</span></div>
+        <div><b>Hold</b><span>Keep pressed for about 1 second</span></div>
+        <div><b>Quick presses</b><span>Several fast presses move a list several rows</span></div>
+      </div>
+      <p class="note">While the screen is off, the first press only turns it on and sends nothing to Volumio. Once the screen is on, the keys work as usual.</p>
+      <p>On the left side: the <b>USB-C</b> port for charging at the top corner, and a small <b>battery switch</b> next to the Down key (see <a href="#first">First start</a>).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="first">
+  <h2><span class="n">02</span>First start</h2>
+  <p>The remote has no on/off button. It wakes with any key and sleeps by itself when not used. For shipping, the battery is disconnected by a small slide switch on the left side.</p>
+  <div class="step">
+    <div><div class="shot"><img src="../img/en/charging.png" alt="Charging screen: battery icon with a lightning bolt, about 100%, Press any button to start" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <span class="num">Step 1</span>
+      <h3>Switch the battery on and charge</h3>
+      <p>Before the first use, slide the small switch on the left side (next to the Down key) to on with the tip of a paper clip. This connects the battery. You only do this once.</p>
+      <p>The remote arrives partly charged. Before the first use, charge it until the battery is full (see <a href="#battery">Battery</a>). If you wake it while the cable is in, the <span class="scr-t">Charging</span> screen shows the battery level. Press any key to start the remote.</p>
+      <p class="warn"><b>With the switch off, the battery does not charge.</b> If the remote stays dark on the charger, check the switch first.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div><div class="shot"><img src="../img/en/boot-wifi.png" alt="Connecting Wi-Fi screen with the reset reason and battery voltage at the bottom" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <span class="num">Step 2</span>
+      <h3>The remote starts</h3>
+      <p>The SideB logo appears, then <span class="scr-t">Connecting Wi-Fi...</span>. The bottom row shows why the remote started and the battery voltage.</p>
+      <p>A new remote has no saved Wi-Fi, so it opens <b>Wi-Fi setup</b> straight away. Follow the next section.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section id="wifi">
+  <h2><span class="n">03</span>Wi-Fi setup with a phone</h2>
+  <p>You do this once. The remote remembers the network and connects by itself next time; firmware updates keep the setting.</p>
+  <div class="step">
+    <div><div class="shot"><img src="../img/en/wifi-setup.png" alt="Wi-Fi setup screen: Join SideB-Setup, the password (hidden in this picture), Then open 192.168.4.1, Menu: Cancel" width="240" height="240" loading="lazy"></div>
+      <p class="cap">The password is hidden in this picture. Your remote shows its own 8 digits.</p></div>
+    <div class="txt">
+      <h3>The setup screen</h3>
+      <p>The remote starts its own Wi-Fi called <b>SideB-Setup</b>. The screen shows the password (8 digits, different for every remote) and the address of the setup page.</p>
+      <p><kbd>Menu</kbd> cancels the setup and restarts the remote with the network it already knows. A brand-new remote has no cancel, because it has no network yet.</p>
+    </div>
+  </div>
+  <div class="phones">
+    <div class="phone">
+      <div class="bar"></div>
+      <span class="cap2">1. Join the remote's Wi-Fi</span>
+      <span class="lbl">Settings › Wi-Fi</span>
+      <div class="row">Home-WiFi</div>
+      <div class="row hi">SideB-Setup</div>
+      <div class="row">Neighbor-5G</div>
+      <span class="lbl">Enter the password shown on the remote's screen.</span>
+    </div>
+    <div class="phone">
+      <div class="bar"></div>
+      <span class="cap2">2. Open the setup page</span>
+      <span class="lbl">It opens by itself, or go to 192.168.4.1</span>
+      <div class="btn">Configure WiFi</div>
+      <div class="row">Info</div>
+      <div class="row">Exit</div>
+    </div>
+    <div class="phone">
+      <div class="bar"></div>
+      <span class="cap2">3. Pick your home Wi-Fi, enter the password</span>
+      <div class="row hi">Home-WiFi</div>
+      <span class="lbl">Password</span>
+      <div class="row">••••••••</div>
+      <div class="btn">Save</div>
+    </div>
+  </div>
+  <ul class="plain">
+    <li>If the page does not open by itself, open a browser and go to <code>192.168.4.1</code>.</li>
+    <li>Some phones warn that this Wi-Fi has no internet. Choose to stay connected.</li>
+    <li>After <b>Save</b>, the remote joins your home Wi-Fi. If the password is wrong or the network is not found, the title turns red (for example <span class="scr-t">Can't join Home-WiFi</span>) and the setup page stays open so you can try again.</li>
+    <li>The remote supports <b>2.4 GHz Wi-Fi only</b>; a 5 GHz-only network will not work.</li>
+    <li>The remote remembers one network. Setting up a new one replaces the old one.</li>
+    <li>If nobody completes the setup within 5 minutes, the remote restarts.</li>
+  </ul>
+</section>
+
+<!-- 04 -->
+<section id="player">
+  <h2><span class="n">04</span>Choosing your Volumio player</h2>
+  <p>Once on Wi-Fi, the remote finds Volumio players on the same network by itself. There is no name or IP address to type.</p>
+  <div class="step">
+    <div><div class="shot"><img src="../img/en/boot-search.png" alt="Searching Volumio screen" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <span class="num">Step 1</span>
+      <h3>Search</h3>
+      <p>The remote looks for players. If the saved player is found, it connects without asking and Now playing appears.</p>
+      <p>If no player is found, the screen shows <span class="scr-t">No Volumio found</span> and searches again every 5 seconds. Check that Volumio is on and on the same network as the remote. From that screen, <kbd>OK</kbd> opens the games and <kbd>Menu</kbd> opens Home, so you can still play Music Blaster.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div><div class="shot"><img src="../img/en/select-volumio.png" alt="Select Volumio list: Volumio4 and Search again" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <span class="num">Step 2</span>
+      <h3>Choose a player</h3>
+      <p>This list appears when no player has been chosen yet, when the saved one cannot be found, or when you pick <b>Select Volumio</b> in System.</p>
+      <ul class="plain">
+        <li><kbd>Up</kbd> / <kbd>Down</kbd> move</li>
+        <li><kbd>OK</kbd> or <kbd>Right</kbd> choose the highlighted player; the remote remembers it</li>
+        <li><b>Search again</b> (last row) searches the network again; <kbd>Menu</kbd> jumps to it</li>
+      </ul>
+      <p>The name in the top bar of every screen is the player you are connected to.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section id="home">
+  <h2><span class="n">05</span>Home</h2>
+  <div class="step">
+    <div><div class="shot"><img src="../img/en/home.png" alt="Home screen with four tiles: Music, Games, System, Playing" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <p><b>Hold <kbd>Menu</kbd></b> on any screen to open Home. It has four tiles:</p>
+      <div class="table-wrap">
+        <table>
+          <tr><td class="k">Music</td><td>Your music sources: Favourites, Playlists, Music Library, TIDAL and more (<a href="#music">section 08</a>)</td></tr>
+          <tr><td class="k">Games</td><td>Music Quest, Music Blaster and the sound switch (<a href="#games">section 10</a>)</td></tr>
+          <tr><td class="k">System</td><td>Control, Help, Options and Maintenance (<a href="#system">section 11</a>)</td></tr>
+          <tr><td class="k">Playing</td><td>Back to Now playing</td></tr>
+        </table>
+      </div>
+      <p>Move with the four arrow keys, open with <kbd>OK</kbd>, go back with <kbd>Menu</kbd>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section id="playing">
+  <h2><span class="n">06</span>Now playing</h2>
+  <div class="step">
+    <div><div class="shot"><img src="../img/en/playing.png" alt="Now playing with a full-screen album cover, title, artist and time" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <h3>What is on the screen</h3>
+      <p>The album cover, the track title and artist, the elapsed and total time, and a progress bar at the very bottom. Long titles scroll. Thai, Japanese and most Chinese titles are shown.</p>
+      <p>The cover style is set in <b>System › Options › Cover</b>: Full (as here), Large, Small or Off.</p>
+      <p>When Volumio sends a message, for example a track added to the queue or an error, it is shown for a few seconds over the screen.</p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Key</th><th>Press</th><th>Hold</th></tr>
+      <tr><td class="k">Up / Down</td><td>Volume up / down by 5</td><td>Up: the queue · Down: the album that is playing</td></tr>
+      <tr><td class="k">Left / Right</td><td>Previous / next track</td><td>Seek back / forward 10 seconds</td></tr>
+      <tr><td class="k">OK</td><td>Play / pause</td><td>Mute / unmute</td></tr>
+      <tr><td class="k">Menu</td><td>Music sources</td><td>Home</td></tr>
+    </table>
+  </div>
+  <div class="step">
+    <div><div class="shot"><img src="../img/en/queue.png" alt="Queue list over the cover, the playing track highlighted" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <h3>Queue</h3>
+      <p>Hold <kbd>Up</kbd> on Now playing (or System › Control › Queue). The playing track is highlighted with a ▶.</p>
+      <ul class="plain">
+        <li><kbd>Up</kbd> / <kbd>Down</kbd> move, <kbd>Left</kbd> / <kbd>Right</kbd> a page at a time</li>
+        <li><kbd>OK</kbd> plays the selected track</li>
+        <li><kbd>Menu</kbd> or hold <kbd>Up</kbd> closes; it also closes by itself after 10 seconds</li>
+      </ul>
+    </div>
+  </div>
+  <div class="step">
+    <div><div class="shot"><img src="../img/en/album.png" alt="Album page: cover, album name, artist, number of tracks, Play All and the track list" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <h3>The playing album</h3>
+      <p>Hold <kbd>Down</kbd> on Now playing to open the album of the current track: its cover, artist, number of tracks, <b>Play All</b> and every track. It works for music in your library (NAS or USB). For TIDAL, web radio and AirPlay the remote shows <span class="scr-t">Album not available</span>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section id="volume">
+  <h2><span class="n">07</span>Volume and mute</h2>
+  <div class="shots">
+    <figure><div class="shot"><img src="../img/en/volume.png" alt="Volume box showing 45 with a level bar and Down / Up hints" width="240" height="240" loading="lazy"></div><figcaption>Up / Down: the level box</figcaption></figure>
+    <figure><div class="shot"><img src="../img/en/mute.png" alt="Volume box with a crossed-out speaker and a red border" width="240" height="240" loading="lazy"></div><figcaption>Hold OK: mute</figcaption></figure>
+    <figure><div class="shot"><img src="../img/en/volume-disabled.png" alt="Volume box: Volume control not available" width="240" height="240" loading="lazy"></div><figcaption>Volumio volume control is off</figcaption></figure>
+  </div>
+  <ul class="plain">
+    <li>On Now playing, <kbd>Up</kbd> and <kbd>Down</kbd> change the volume by 5 per press. The level box shows the new value and closes by itself.</li>
+    <li>Hold <kbd>OK</kbd> to mute; the box turns red. Hold again, or change the volume, to unmute.</li>
+    <li><span class="scr-t">Volume control not available</span> means the Volumio player has its volume control turned off (Mixer type <b>None</b>), which is common with a DAC or amplifier that has its own volume knob. To use the remote's volume, set Volumio › Settings › Playback Options › Mixer Type to <b>Software</b> (or <b>Hardware</b> if your DAC supports it).</li>
+  </ul>
+</section>
+
+<!-- 08 -->
+<section id="music">
+  <h2><span class="n">08</span>Music: browsing and playing</h2>
+  <p>Press <kbd>Menu</kbd> on Now playing, or open <b>Music</b> on Home. The first list shows your music sources with their own icons. Online services such as TIDAL use a music-note icon.</p>
+  <div class="shots">
+    <figure><div class="shot"><img src="../img/en/music-sources.png" alt="Music sources list: Favorites, Playlists, Music Library, Genres, Media Servers" width="240" height="240" loading="lazy"></div><figcaption>Music sources</figcaption></figure>
+    <figure><div class="shot"><img src="../img/en/music-sources2.png" alt="End of the music sources: Last 100, Web Radio, TIDAL, Home" width="240" height="240" loading="lazy"></div><figcaption>The last row opens Home</figcaption></figure>
+    <figure><div class="shot"><img src="../img/en/browse-albums.png" alt="Album list with covers and a TIDAL - Folder line under each name" width="240" height="240" loading="lazy"></div><figcaption>Lists with covers</figcaption></figure>
+    <figure><div class="shot"><img src="../img/en/album-tidal.png" alt="Album page from TIDAL: cover, artist, 10 tracks, Play All" width="240" height="240" loading="lazy"></div><figcaption>An album</figcaption></figure>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Key</th><th>Press</th><th>Hold</th></tr>
+      <tr><td class="k">Up / Down</td><td>Move one row (quick presses move several)</td><td>Scroll faster and faster</td></tr>
+      <tr><td class="k">Left / Right</td><td>Jump to the previous / next letter A–Z (or a page)</td><td>Left: back one level · Right: show the cover</td></tr>
+      <tr><td class="k">OK</td><td>Open a folder, or play the item (replaces the queue)</td><td>Play the whole folder · on a song: add it to the queue</td></tr>
+      <tr><td class="k">Menu</td><td>Back to Now playing</td><td>Home</td></tr>
+    </table>
+  </div>
+  <div class="step">
+    <div><div class="shot"><img src="../img/en/browse-peek.png" alt="Album cover shown large with the album name under it" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <h3>Cover peek</h3>
+      <p>Hold <kbd>Right</kbd> on an album or folder to see its cover large, without opening it. Any key closes it. With <b>System › Options › Peek: Auto</b> the cover pops up by itself when you stop on a folder for a moment (list style only).</p>
+      <p><b>System › Options › Browse</b> switches between lists with covers (as above) and a plain text list that scrolls faster.</p>
+    </div>
+  </div>
+  <h3>On an album page</h3>
+  <ul class="plain">
+    <li><kbd>OK</kbd> on <b>Play All</b> plays the album; <kbd>OK</kbd> on a track plays the album from that track.</li>
+    <li>Hold <kbd>OK</kbd> on a track adds just that track to the end of the queue. Hold <kbd>OK</kbd> on <b>Play All</b> adds the whole album.</li>
+    <li>Favourites and playlists are added to the queue song by song, so they start at once.</li>
+  </ul>
+  <p class="note">To protect Volumio, <kbd>OK</kbd> at the top of Music Library or on a whole NAS does not play thousands of tracks at once. On the first level of a share (for example <i>MyMusic</i>) the remote asks <span class="scr-t">Play all?</span> first and shows how many folders and tracks it holds.</p>
+</section>
+
+<!-- 09 -->
+<section id="services">
+  <h2><span class="n">09</span>Streaming services</h2>
+  <p>The remote shows and controls whatever Volumio plays. Services come from Volumio plugins, so what works depends on Volumio. Tested with Volumio 3 (version 3.8 or later) and Volumio 4. Older Volumio 3 versions will probably work but have not been tested.</p>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Service</th><th>On the remote</th><th>Notes</th></tr>
+      <tr><td class="k">TIDAL</td><td>Browse, play, covers, Now playing</td><td>Needs a TIDAL subscription and the TIDAL plugin in Volumio (part of MyVolumio).</td></tr>
+      <tr><td class="k">TIDAL Connect</td><td>Now playing, cover, play / pause, next / previous, volume</td><td>Start playback from the TIDAL app on your phone. Use only Volumio's own TIDAL Connect; another TIDAL Connect installed on the same player blocks the track information.</td></tr>
+      <tr><td class="k">Spotify</td><td>Now playing, cover, play / pause, next / previous, volume</td><td>Works with the <b>Spotify Soloist Connect</b> plugin and Spotify Premium; it needs your own free API key from Spotify's developer site. Start playback from the Spotify app. Volumio's standard Spotify plugin currently fails to play on many accounts because of a change at Spotify.</td></tr>
+      <tr><td class="k">AirPlay</td><td>Now playing, play / pause</td><td>Volumio looks the cover up by album name, so the cover is often missing or generic. This is a Volumio limit.</td></tr>
+      <tr><td class="k">Web radio</td><td>Browse, play, station name</td><td>Shows the stream format where a track time would be.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 10 -->
+<section id="games">
+  <h2><span class="n">10</span>Games</h2>
+  <div class="step">
+    <div><div class="shot"><img src="../img/en/games.png" alt="Games screen: Music Quest, Music Blaster, Sound: On, Back" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <p>Home › <b>Games</b>. Two games, plus <b>Sound</b> to switch the game beeps on or off. The setting is remembered.</p>
+      <p>In both games, <kbd>Menu</kbd> during play opens <b>Options</b> (resume, a new round, exit). On the end screen, <kbd>Menu</kbd> leaves the game.</p>
+    </div>
+  </div>
+  <h3>Music Quest: guess the song title</h3>
+  <div class="shots">
+    <figure><div class="shot"><img src="../img/en/quest-play.png" alt="Music Quest: a vinyl record, the artist, Misses 0 / 6, blank letter slots and a letter wheel" width="240" height="240" loading="lazy"></div><figcaption>A new round</figcaption></figure>
+    <figure><div class="shot"><img src="../img/en/quest-mid.png" alt="Music Quest with the letter E found twice" width="240" height="240" loading="lazy"></div><figcaption>Letters found</figcaption></figure>
+    <figure><div class="shot"><img src="../img/en/quest-won.png" alt="Round won: cover, I Love Paris in green, 0 misses, Play and Next song buttons" width="240" height="240" loading="lazy"></div><figcaption>Solved</figcaption></figure>
+    <figure><div class="shot"><img src="../img/en/quest-lost.png" alt="Out of luck: the answer LES MARQUISES in red letters on dark tiles" width="240" height="240" loading="lazy"></div><figcaption>Out of luck: the answer</figcaption></figure>
+  </div>
+  <ul class="plain">
+    <li>The remote picks a song from the Volumio queue and shows its artist and one blank per letter. Guess the title one letter at a time.</li>
+    <li><kbd>Left</kbd> / <kbd>Right</kbd> turn the letter wheel (hold to turn faster), <kbd>Up</kbd> / <kbd>Down</kbd> jump 5 letters, <kbd>OK</kbd> guesses the letter in the frame.</li>
+    <li>A wrong letter breaks a piece off the record. Six misses and the round is lost; the answer is shown in red.</li>
+    <li>After a round, choose <b>Play</b> to listen to that song, or <b>Next song</b>.</li>
+    <li>The game needs songs with English titles in the queue. If it says <span class="scr-t">No songs to guess</span>, queue an album first.</li>
+  </ul>
+  <h3>Music Blaster: shoot the falling notes</h3>
+  <div class="shots">
+    <figure><div class="shot"><img src="../img/en/blaster-pick.png" alt="Theme and difficulty: Theme Random, Easy, Normal, Hard with best scores" width="240" height="240" loading="lazy"></div><figcaption>Theme and difficulty</figcaption></figure>
+    <figure><div class="shot"><img src="../img/en/blaster-play.png" alt="Music Blaster stage with falling notes and the speaker at the bottom" width="240" height="240" loading="lazy"></div><figcaption>Playing</figcaption></figure>
+    <figure><div class="shot"><img src="../img/en/blaster-options.png" alt="Options box: Resume, New game, Exit" width="240" height="240" loading="lazy"></div><figcaption>Menu: Options</figcaption></figure>
+    <figure><div class="shot"><img src="../img/en/blaster-over.png" alt="Game over: score, best score and wave, Play again and Exit" width="240" height="240" loading="lazy"></div><figcaption>Game over</figcaption></figure>
+  </div>
+  <ul class="plain">
+    <li>Choose a theme on the top row with <kbd>Left</kbd> / <kbd>Right</kbd>, then a difficulty with <kbd>Up</kbd> / <kbd>Down</kbd> and start with <kbd>OK</kbd>:
+      <ul class="plain">
+        <li><b>Easy</b>: 5 lives, slow notes</li>
+        <li><b>Normal</b>: 3 lives, medium speed</li>
+        <li><b>Hard</b>: 3 lives, fast notes, 1.5 × points</li>
+      </ul></li>
+    <li><kbd>Left</kbd> / <kbd>Right</kbd> move the speaker, <kbd>OK</kbd> fires (hold for auto-fire).</li>
+    <li>White note: 1 hit, 10 points. Green note (a pair): 2 hits, 25 points. Red note: do not shoot, it costs a life. A note that reaches the floor costs a life (on Easy: 5 points instead).</li>
+    <li>The best score of each difficulty is saved. Music Blaster also works without a Volumio player.</li>
+  </ul>
+</section>
+
+<!-- 11 -->
+<section id="system">
+  <h2><span class="n">11</span>System</h2>
+  <div class="step">
+    <div><div class="shot"><img src="../img/en/system.png" alt="System screen: Control, Help, Options, Maintenance" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <p>Home › <b>System</b> has four groups. In every list: <kbd>Up</kbd> / <kbd>Down</kbd> select, <kbd>OK</kbd> chooses, <kbd>Menu</kbd> goes back.</p>
+    </div>
+  </div>
+  <div class="shots">
+    <figure><div class="shot"><img src="../img/en/sys-control.png" alt="Control: Volume, Queue, Clear queue, Exit" width="240" height="240" loading="lazy"></div><figcaption>Control</figcaption></figure>
+    <figure><div class="shot"><img src="../img/en/sys-options.png" alt="Options: Cover: Full, Peek: Hold R, Browse: Covers, Exit" width="240" height="240" loading="lazy"></div><figcaption>Options</figcaption></figure>
+    <figure><div class="shot"><img src="../img/en/sys-maint.png" alt="Maintenance: Info, Update, Wi-Fi setup, Select Volumio, Reboot, Shutdown" width="240" height="240" loading="lazy"></div><figcaption>Maintenance</figcaption></figure>
+    <figure><div class="shot"><img src="../img/en/help-now.png" alt="Help: Now playing, a drawing of the keys with their jobs" width="240" height="240" loading="lazy"></div><figcaption>Help</figcaption></figure>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Group</th><th>Item</th><th>What it does</th></tr>
+      <tr><td class="k">Control</td><td>Volume</td><td>Open the volume box</td></tr>
+      <tr><td></td><td>Queue</td><td>Show the queue (same as holding Up on Now playing)</td></tr>
+      <tr><td></td><td>Clear queue</td><td>Empty the Volumio queue (asks first)</td></tr>
+      <tr><td class="k">Help</td><td>—</td><td>A page per screen: the keys first, then <kbd>Down</kbd> for the hold keys. <kbd>Left</kbd> / <kbd>Right</kbd> switch pages. In Thai when Volumio is set to Thai.</td></tr>
+      <tr><td class="k">Options</td><td>Cover</td><td>Cover on Now playing: Full, Large, Small or Off</td></tr>
+      <tr><td></td><td>Peek</td><td>Cover peek in lists: Hold R, or Auto</td></tr>
+      <tr><td></td><td>Browse</td><td>Lists with covers, or a plain text list</td></tr>
+      <tr><td class="k">Maintenance</td><td>Info</td><td>Firmware, battery, Wi-Fi, signal, IP address and the remote's ID</td></tr>
+      <tr><td></td><td>Update</td><td>Check for new firmware (<a href="#update">section 12</a>)</td></tr>
+      <tr><td></td><td>Wi-Fi setup</td><td>Join a new network (<a href="#wifi">section 03</a>)</td></tr>
+      <tr><td></td><td>Select Volumio</td><td>Choose another player (<a href="#player">section 04</a>)</td></tr>
+      <tr><td></td><td>Reboot / Shutdown</td><td>Restart or shut down the <b>Volumio player</b>, not the remote</td></tr>
+    </table>
+  </div>
+  <div class="step">
+    <div><div class="shot"><img src="../img/en/info.png" alt="Info screen: Firmware, Battery, Wi-Fi, Signal, IP, ID; Wi-Fi name and IP hidden in this picture" width="240" height="240" loading="lazy"></div>
+      <p class="cap">Wi-Fi name and IP are hidden in this picture.</p></div>
+    <div class="txt">
+      <h3>Info</h3>
+      <p>Battery voltage, Wi-Fi name and signal bars, the remote's IP address and its <b>ID</b> (four characters). Please quote the ID when you contact support.</p>
+      <p>The bottom line confirms the remote is licensed by SideB Labs. Press any key to leave.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div><div class="shot"><img src="../img/en/shutdown-volumio.png" alt="Confirmation: Shutdown Volumio? Volumio4, Yes and No buttons with No selected" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <h3>Confirmation</h3>
+      <p>Shutdown, Reboot, Clear queue, Update, Wi-Fi setup and Select Volumio always ask first. The answer starts on <b>No</b>, so one stray press never runs anything.</p>
+      <ul class="plain">
+        <li><kbd>Left</kbd> / <kbd>Right</kbd> choose Yes or No</li>
+        <li><kbd>OK</kbd> confirms the selected answer</li>
+        <li><kbd>Menu</kbd> cancels at once; no press for 10 seconds means No</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section id="update">
+  <h2><span class="n">12</span>Firmware updates</h2>
+  <p>New firmware is published by SideB Labs. The remote downloads it over Wi-Fi when you ask; nothing is installed without your confirmation.</p>
+  <div class="step">
+    <div><div class="shot"><img src="../img/en/update-confirm.png" alt="Update: Check for update? The remote restarts first. Yes / No" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <ol class="plain">
+        <li>System › Maintenance › <b>Update</b>, then <kbd>Left</kbd> (Yes) and <kbd>OK</kbd>. The remote restarts to check; this frees memory for the secure download.</li>
+        <li>If a new version exists, it asks <span class="scr-t">Install 1.1.2?</span> with a short note. Choose Yes.</li>
+        <li>A progress bar shows the download. Keep the remote near the router.</li>
+        <li>The remote restarts with the new firmware. Settings, Wi-Fi and your saved player are kept.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="step">
+    <div><div class="shot"><img src="../img/en/update-uptodate.png" alt="Up to date, Version 1.1.1, Restarting" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <p><span class="scr-t">Up to date</span>: you already have the latest version; the remote restarts and returns to normal.</p>
+      <p><span class="scr-t">Update check failed</span>: no internet, or the server cannot be reached. Try again later.</p>
+      <p class="note">Every update is signed by SideB Labs and checked before it is installed. If a download is incomplete or altered, it is rejected and the current firmware stays.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section id="battery">
+  <h2><span class="n">13</span>Battery, charging and sleep</h2>
+  <h3>Charging</h3>
+  <ul class="plain">
+    <li>Charge through the <b>USB-C</b> port at the top-left corner. Use a standard, certified 5 V USB charger (in Thailand: with the มอก. mark), a computer or a power bank, and a good-quality USB-A to USB-C cable.</li>
+    <li>Use a USB data cable. Charge-only or very cheap cables make a restart on plug-in more likely.</li>
+    <li>Before the first use, charge until the battery icon shows a tick (full), then unplug the cable.</li>
+    <li>The battery switch on the left side must be on, or the battery does not charge.</li>
+    <li>While charging, the battery icon in the top bar fills and shows a yellow bolt. When full, it shows a tick.</li>
+    <li>Plugging in the charger while you use the remote may restart it once. It reconnects and returns to the same screen by itself. This is normal.</li>
+  </ul>
+  <div class="step">
+    <div><div class="shot"><img src="../img/en/charging.png" alt="Charging screen" width="240" height="240" loading="lazy"></div></div>
+    <div class="txt">
+      <h3>Charging screen</h3>
+      <p>If you wake a sleeping remote while the cable is in, it shows the <span class="scr-t">Charging</span> screen for a few seconds and goes back to sleep. Press any key while it is shown to start the remote.</p>
+      <p>The percentage while charging is approximate (<b>~</b>), because the voltage reads higher on the charger.</p>
+    </div>
+  </div>
+  <h3>Screen off and sleep</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>No key pressed for</th><th>What happens</th><th>To wake</th></tr>
+      <tr><td class="k">30 seconds</td><td>Screen off; still connected to Volumio</td><td>Press any key once; the screen turns on</td></tr>
+      <tr><td class="k">2 minutes</td><td>Light sleep; Wi-Fi off to save battery</td><td>Press any key; it reconnects in 2–3 seconds</td></tr>
+      <tr><td class="k">3 minutes</td><td>Deep sleep</td><td>Press any key; the remote starts again in a few seconds</td></tr>
+    </table>
+  </div>
+  <p>The wake-up press only turns the screen on and sends nothing to Volumio, so it never skips or pauses a track by accident. If Volumio cannot be reached, the remote also sleeps after 2 minutes instead of searching until the battery is empty.</p>
+  <h3>Battery levels</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Voltage</th><th>On the screen</th></tr>
+      <tr><td class="k">4.08 V and above</td><td>100%</td></tr>
+      <tr><td class="k">Below 3.4 V</td><td>The battery icon blinks; please charge</td></tr>
+      <tr><td class="k">Below 3.3 V</td><td>The top bar shows <span class="scr-t">Low battery</span>; after about 30 seconds the remote sleeps to protect the battery</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 14 -->
+<section id="held">
+  <h2><span class="n">14</span>Buttons held at power-on</h2>
+  <p>For when the menus cannot be reached. Hold the key while the remote starts from power-off (battery switch, or a restart after the battery ran out), and keep holding until the message appears.</p>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Hold</th><th>Result</th><th>Same as</th></tr>
+      <tr><td class="k">Up</td><td>Opens Wi-Fi setup straight away, without trying the saved network. Use it after you changed your Wi-Fi password.</td><td>System › Maintenance › Wi-Fi setup</td></tr>
+      <tr><td class="k">Left</td><td>Always shows the list of Volumio players, even when one is saved.</td><td>System › Maintenance › Select Volumio</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 15 -->
+<section id="trouble">
+  <h2><span class="n">15</span>Troubleshooting</h2>
+  <div class="faq">
+    <div><b>"No Wi-Fi" after a restart</b>The saved network was not reached within 15 seconds. The remote keeps trying every 20 seconds and usually connects by itself. If it never does, check that the router is on and has 2.4 GHz, or set up Wi-Fi again (section 03).</div>
+    <div><b>"No Volumio found"</b>The player may be off, starting up, or on another network. The remote searches again every 5 seconds. If you have a new player, use Select Volumio.</div>
+    <div><b>"Volume control not available"</b>Volumio's Mixer Type is set to None. See section 07.</div>
+    <div><b>Wait... for a long time</b>The remote is waiting for Volumio. A slow player or a very long queue can take several seconds; try System › Control › Clear queue.</div>
+    <div><b>TIDAL Connect plays but the remote shows nothing</b>Another TIDAL Connect service (for example one installed by hand) may be running on the same Volumio player. Remove it and keep only Volumio's own TIDAL Connect.</div>
+    <div><b>Spotify does not play</b>Volumio's standard Spotify plugin currently fails on many accounts. Use the Spotify Soloist Connect plugin with Spotify Premium (section 09).</div>
+    <div><b>No cover with AirPlay</b>Volumio finds AirPlay covers by album name and often finds none. This is a Volumio limit.</div>
+    <div><b>Pressing a key does nothing</b>If the screen is off, the first press only turns it on; press again. If the remote was asleep, wait 2–3 seconds for Wi-Fi.</div>
+    <div><b>The remote does not charge or stays dark</b>Check the battery switch on the left side, and use a USB-A to USB-C data cable.</div>
+    <div><b>"Unlicensed" or "Not licensed" on the screen</b>The remote's licence is missing. Contact SideB Labs with the ID shown on the screen.</div>
+  </div>
+</section>
+
+<footer>SideB Remote V4 by SideB Labs · For firmware 1.1.x or later · Screens are captures from the remote; player names, tracks and numbers are examples. Third-party licences: see <a href="https://github.com/sideb-labs/firmware/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.</footer>
+</main>
+</html>

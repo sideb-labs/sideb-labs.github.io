@@ -227,13 +227,13 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
   <h2><span class="n">02</span>First start</h2>
   <p>The remote has no on/off button. It wakes with any key and sleeps by itself when not used. For shipping, the battery is disconnected by a small slide switch on the left side.</p>
   <div class="step">
-    <div><div class="shot"><img src="../img/en/charging.png" alt="Charging screen: battery icon with a lightning bolt, about 100%, Press any button to start" width="240" height="240" loading="lazy"></div></div>
+    <div><div class="shot"><img src="../img/en/charging.png" alt="Charger connected screen: battery with a lightning bolt, Full when the blue light by the USB-C port goes off, Press any button to start" width="240" height="240" loading="lazy"></div></div>
     <div class="txt">
       <span class="num">Step 1</span>
       <h3>Switch the battery on and charge</h3>
       <p>Before the first use, slide the small switch on the left side (next to the Down key) to on with the tip of a paper clip. This connects the battery. You only do this once.</p>
-      <p>The remote arrives partly charged. Before the first use, charge it until the battery is full (see <a href="#battery">Battery</a>). If you wake it while the cable is in, the <span class="scr-t">Charging</span> screen shows the battery level. Press any key to start the remote.</p>
-      <p class="warn"><b>With the switch off, the battery does not charge.</b> If the remote stays dark on the charger, check the switch first.</p>
+      <p>The remote arrives partly charged. Before the first use, charge it until the battery is full (see <a href="#battery">Battery</a>). If you wake it while the cable is in, the <span class="scr-t">Charger connected</span> screen appears. Press any key to start the remote.</p>
+      <p class="warn"><b>With the switch off, the battery does not charge.</b> The blue light next to the USB-C port then blinks fast. Slide the switch to on.</p>
     </div>
   </div>
   <div class="step">
@@ -587,17 +587,18 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
     <li>Charge through the <b>USB-C</b> port at the top-left corner. Use a standard, certified 5 V USB charger (in Thailand: with the มอก. mark), a computer or a power bank, and a good-quality USB-A to USB-C cable.</li>
     <li><b>USB-C to USB-C cables, and chargers that only have USB-C ports (such as newer iPhone/iPad chargers), do not charge the remote.</b> Use a USB-A to USB-C cable. No cable is included in the box.</li>
     <li>Use a USB data cable. Charge-only or very cheap cables make a restart on plug-in more likely.</li>
-    <li>Before the first use, charge until the battery icon shows a tick (full), then unplug the cable.</li>
+    <li>Before the first use, charge until the <b>blue light next to the USB-C port goes off</b> (full), then unplug the cable.</li>
     <li>The battery switch on the left side must be on, or the battery does not charge.</li>
-    <li>While charging, the battery icon in the top bar fills and shows a yellow bolt. When full, it shows a tick.</li>
+    <li>The blue light next to the USB-C port shows the charge: <b>on</b> = charging, <b>off</b> = full, <b>blinking fast</b> = the battery switch is off (slide it to on).</li>
+    <li>While the cable is in, the battery icon in the top bar shows a yellow bolt.</li>
     <li>Plugging in the charger while you use the remote may restart it once. It reconnects and returns to the same screen by itself. This is normal.</li>
   </ul>
   <div class="step">
-    <div><div class="shot"><img src="../img/en/charging.png" alt="Charging screen" width="240" height="240" loading="lazy"></div></div>
+    <div><div class="shot"><img src="../img/en/charging.png" alt="Charger connected screen" width="240" height="240" loading="lazy"></div></div>
     <div class="txt">
-      <h3>Charging screen</h3>
-      <p>If you wake a sleeping remote while the cable is in, it shows the <span class="scr-t">Charging</span> screen for a few seconds and goes back to sleep. Press any key while it is shown to start the remote.</p>
-      <p>The percentage while charging is approximate (<b>~</b>), because the voltage reads higher on the charger.</p>
+      <h3>Charger connected screen</h3>
+      <p>If you wake a sleeping remote while the cable is in, it shows the <span class="scr-t">Charger connected</span> screen for a few seconds and goes back to sleep. Press any key while it is shown to start the remote.</p>
+      <p>The screen does not show a percentage while charging; the blue light tells you when the battery is full.</p>
     </div>
   </div>
   <h3>Screen off and sleep</h3>
@@ -646,7 +647,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
     <div><b>Spotify does not play</b>Volumio's standard Spotify plugin currently fails on many accounts. Use the Spotify Soloist Connect plugin with Spotify Premium (section 09).</div>
     <div><b>No cover with AirPlay</b>Volumio finds AirPlay covers by album name and often finds none. This is a Volumio limit.</div>
     <div><b>Pressing a key does nothing</b>If the screen is off, the first press only turns it on; press again. If the remote was asleep, wait 2–3 seconds for Wi-Fi.</div>
-    <div><b>The remote does not charge or stays dark</b>Check the battery switch on the left side, and use a USB-A to USB-C data cable. A USB-C to USB-C cable does not charge it.</div>
+    <div><b>The remote does not charge</b>If the blue light next to the USB-C port blinks fast, the battery switch on the left side is off: slide it to on. If the light stays dark, check the cable: use a USB-A to USB-C data cable. A USB-C to USB-C cable does not charge it.</div>
     <div><b>"Unlicensed" or "Not licensed" on the screen</b>The remote's licence is missing. Contact SideB Labs with the ID shown on the screen.</div>
   </div>
 </section>

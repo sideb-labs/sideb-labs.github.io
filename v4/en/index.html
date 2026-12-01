@@ -525,6 +525,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
       <tr><td class="k">Options</td><td>Cover</td><td>Cover on Now playing: Full, Large, Small or Off</td></tr>
       <tr><td></td><td>Peek</td><td>Cover peek in lists: Hold R, or Auto</td></tr>
       <tr><td></td><td>Browse</td><td>Lists with covers, or a plain text list</td></tr>
+      <tr><td></td><td>Screen off</td><td>How long until the screen goes off when no key is pressed: 30, 60 (default), 90 or 120 seconds (firmware 1.1.5 or later)</td></tr>
       <tr><td class="k">Maintenance</td><td>Info</td><td>Firmware, battery, Wi-Fi, signal, IP address and the remote's ID</td></tr>
       <tr><td></td><td>Update</td><td>Check for new firmware (<a href="#update">section 12</a>)</td></tr>
       <tr><td></td><td>Wi-Fi setup</td><td>Join a new network (<a href="#wifi">section 03</a>)</td></tr>
@@ -606,12 +607,12 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
   <div class="table-wrap">
     <table>
       <tr><th>No key pressed for</th><th>What happens</th><th>To wake</th></tr>
-      <tr><td class="k">30 seconds</td><td>Screen off; still connected to Volumio</td><td>Press any key once; the screen turns on</td></tr>
-      <tr><td class="k">2 minutes</td><td>Light sleep; Wi-Fi off to save battery</td><td>Press any key; it reconnects in 2–3 seconds</td></tr>
-      <tr><td class="k">3 minutes</td><td>Deep sleep</td><td>Press any key; the remote starts again in a few seconds</td></tr>
+      <tr><td class="k">60 seconds</td><td>Screen off; still connected to Volumio (set 30–120 seconds in System › Options › Screen off)</td><td>Press any key once; the screen turns on</td></tr>
+      <tr><td class="k">2½ minutes</td><td>Light sleep; Wi-Fi off to save battery</td><td>Press any key; it reconnects in 2–3 seconds</td></tr>
+      <tr><td class="k">3½ minutes</td><td>Deep sleep</td><td>Press any key; the remote starts again in a few seconds</td></tr>
     </table>
   </div>
-  <p>The wake-up press only turns the screen on and sends nothing to Volumio, so it never skips or pauses a track by accident. If Volumio cannot be reached, the remote also sleeps after 2 minutes instead of searching until the battery is empty.</p>
+  <p>The wake-up press only turns the screen on and sends nothing to Volumio, so it never skips or pauses a track by accident. The times above use the default screen off of 60 seconds. If you change it, sleep moves with it: light sleep 1½ minutes after the screen goes off, deep sleep 1 minute after that. If Volumio cannot be reached, the remote sleeps on the same schedule instead of searching until the battery is empty.</p>
   <h3>Battery levels</h3>
   <div class="table-wrap">
     <table>

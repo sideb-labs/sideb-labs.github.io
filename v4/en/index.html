@@ -407,9 +407,9 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
 <!-- 08 -->
 <section id="music">
   <h2><span class="n">08</span>Music: browsing and playing</h2>
-  <p>Press <kbd>Menu</kbd> on Now playing, or open <b>Music</b> on Home. The first list shows your music sources with their own icons. Online services such as TIDAL use a music-note icon.</p>
+  <p>Press <kbd>Menu</kbd> on Now playing, or open <b>Music</b> on Home. The first list shows your music sources with their own icons. Online services such as TIDAL use a music-note icon. The top row, <b>Search</b>, finds music by name (see <a href="#search">Search</a> below).</p>
   <div class="shots">
-    <figure><div class="shot"><img src="../img/en/music-sources.png" alt="Music sources list: Favorites, Playlists, Music Library, Genres, Media Servers" width="240" height="240" loading="lazy"></div><figcaption>Music sources</figcaption></figure>
+    <figure><div class="shot"><img src="../img/en/music-sources.png" alt="Music sources list: Search, Favorites, Playlists, Music Library, Genres" width="240" height="240" loading="lazy"></div><figcaption>Music sources</figcaption></figure>
     <figure><div class="shot"><img src="../img/en/music-sources2.png" alt="End of the music sources: Last 100, Web Radio, TIDAL, Home" width="240" height="240" loading="lazy"></div><figcaption>The last row opens Home</figcaption></figure>
     <figure><div class="shot"><img src="../img/en/browse-albums.png" alt="Album list with covers and a TIDAL - Folder line under each name" width="240" height="240" loading="lazy"></div><figcaption>Lists with covers</figcaption></figure>
     <figure><div class="shot"><img src="../img/en/browse-grid.png" alt="Browse: Grid, album covers in rows of three with the selected name in a green bar" width="240" height="240" loading="lazy"></div><figcaption>Browse: Grid</figcaption></figure>
@@ -440,6 +440,21 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
     <li>Favourites and playlists are added to the queue song by song, so they start at once.</li>
   </ul>
   <p class="note">To protect Volumio, <kbd>OK</kbd> at the top of Music Library or on a whole NAS does not play thousands of tracks at once. On the first level of a share (for example <i>MyMusic</i>) the remote asks <span class="scr-t">Play all?</span> first and shows how many folders and tracks it holds.</p>
+  <h3 id="search">Search</h3>
+  <p>Open <b>Search</b>, the top row of the music sources, to find an artist, album, track or playlist by name, in your Music Library and in TIDAL (firmware 1.1.11 or later).</p>
+  <div class="shots">
+    <figure><div class="shot"><img src="../img/en/search-keys.png" alt="Search keyboard with police typed and the first two results, The Police - Artist, under the keys" width="240" height="240" loading="lazy"></div><figcaption>Type, then Search</figcaption></figure>
+    <figure><div class="shot"><img src="../img/en/search-sections.png" alt="Search results by section: Artists (21), Albums (24), Tracks (51), Playlists (20)" width="240" height="240" loading="lazy"></div><figcaption>Results by section</figcaption></figure>
+    <figure><div class="shot"><img src="../img/en/search-results.png" alt="Albums found, shown as covers, The Singles by The Police selected" width="240" height="240" loading="lazy"></div><figcaption>A section opened</figcaption></figure>
+  </div>
+  <ul class="plain">
+    <li><b>Keyboard:</b> <kbd>Up</kbd> / <kbd>Down</kbd> / <kbd>Left</kbd> / <kbd>Right</kbd> move to a key, <kbd>OK</kbd> types it. Hold <kbd>Left</kbd> to delete the last letter.</li>
+    <li><b>Bottom row:</b> <span class="scr-t">ไทย</span> switches to the Thai keyboard (Kedmanee, as on a phone; the arrow key is Shift for one letter), <span class="scr-t">ABC</span> back to English, <span class="scr-t">123</span> numbers and signs. Then space, delete and <span class="scr-t">Search</span>.</li>
+    <li>Thai vowel and tone keys sit on a faint <span class="scr-t">อ</span>, so you can see where they go on a letter.</li>
+    <li>When you stop typing (3 letters or more), the remote searches by itself and shows the first two results under the keyboard.</li>
+    <li><span class="scr-t">Search</span> opens the results by section: Artists, Albums, Tracks and Playlists, with how many were found (<b>+</b> = more than shown). <kbd>OK</kbd> opens a section; the rows look and work as in any music list. The second line tells where the item comes from: <b>Library</b> or <b>TIDAL</b>.</li>
+    <li>Hold <kbd>Left</kbd> (or <kbd>OK</kbd> on <b>..</b>) to go back: from an album to the results, then to the sections, then to the keyboard with your words still there. <kbd>Menu</kbd> on the keyboard goes back to the music sources.</li>
+  </ul>
 </section>
 
 <!-- 09 -->
@@ -504,7 +519,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
   <div class="shots">
     <figure><div class="shot"><img src="../img/en/road-play.png" alt="Music Road: the car on a neon road with notes ahead, time and speed at the top" width="240" height="240" loading="lazy"></div><figcaption>Racing</figcaption></figure>
     <figure><div class="shot"><img src="../img/en/road-pause.png" alt="Paused box: Resume, New game, Exit" width="240" height="240" loading="lazy"></div><figcaption>Menu: Paused</figcaption></figure>
-    <figure><div class="shot"><img src="../img/en/road-finish.png" alt="Finish box with the race time and the best time" width="240" height="240" loading="lazy"></div><figcaption>Finish</figcaption></figure>
+    <figure><div class="shot"><img src="../img/en/road-finish.png" alt="Finish box with the race time and NEW BEST!" width="240" height="240" loading="lazy"></div><figcaption>Finish</figcaption></figure>
     <figure><div class="shot"><img src="../img/en/road-table.png" alt="Best times: the top 5 with initials, this run, Play again and Exit" width="240" height="240" loading="lazy"></div><figcaption>Best times</figcaption></figure>
   </div>
   <ul class="plain">

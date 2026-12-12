@@ -405,9 +405,9 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
 <!-- 08 -->
 <section id="music">
   <h2><span class="n">08</span>เพลง: เลือกและเล่น</h2>
-  <p>กด <kbd>เมนู</kbd> ที่หน้าเล่นเพลง หรือเลือก <b>เพลง</b> ที่หน้าหลัก รายการแรกคือแหล่งเพลงของคุณ แต่ละแหล่งมีไอคอนของตัวเอง บริการออนไลน์ เช่น TIDAL ใช้ไอคอนตัวโน้ต</p>
+  <p>กด <kbd>เมนู</kbd> ที่หน้าเล่นเพลง หรือเลือก <b>เพลง</b> ที่หน้าหลัก รายการแรกคือแหล่งเพลงของคุณ แต่ละแหล่งมีไอคอนของตัวเอง บริการออนไลน์ เช่น TIDAL ใช้ไอคอนตัวโน้ต แถวบนสุด <b>ค้นหา</b> ใช้หาเพลงจากชื่อ (ดู <a href="#search">ค้นหา</a> ด้านล่าง)</p>
   <div class="shots">
-    <figure><div class="shot"><img src="img/th/music-sources.png" alt="รายการแหล่งเพลง: รายการโปรด เพลย์ลิสต์ ห้องสมุดดนตรี ประเภท Media Servers" width="240" height="240" loading="lazy"></div><figcaption>แหล่งเพลง</figcaption></figure>
+    <figure><div class="shot"><img src="img/th/music-sources.png" alt="รายการแหล่งเพลง: ค้นหา รายการโปรด เพลย์ลิสต์ ห้องสมุดดนตรี ประเภท" width="240" height="240" loading="lazy"></div><figcaption>แหล่งเพลง</figcaption></figure>
     <figure><div class="shot"><img src="img/th/music-sources2.png" alt="ท้ายรายการแหล่งเพลง: ล่าสุด 100 เว็บวิทยุ TIDAL หน้าหลัก" width="240" height="240" loading="lazy"></div><figcaption>แถวสุดท้ายไปหน้าหลัก</figcaption></figure>
     <figure><div class="shot"><img src="img/th/browse-albums.png" alt="รายการอัลบั้มพร้อมปก ใต้ชื่อมี TIDAL - โฟลเดอร์" width="240" height="240" loading="lazy"></div><figcaption>รายการแบบมีปก</figcaption></figure>
     <figure><div class="shot"><img src="img/th/browse-grid.png" alt="รายการแบบตาราง ปกอัลบั้มแถวละ 3 ชื่อที่เลือกอยู่ในแถบเขียว" width="240" height="240" loading="lazy"></div><figcaption>รายการ: ตาราง</figcaption></figure>
@@ -438,6 +438,21 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
     <li>รายการโปรดและเพลย์ลิสต์จะใส่เข้าคิวทีละเพลง เพลงแรกจึงเริ่มเล่นได้ทันที</li>
   </ul>
   <p class="note">เพื่อไม่ให้ Volumio ทำงานหนัก การกด <kbd>OK</kbd> ที่ชั้นบนสุดของห้องสมุดดนตรีหรือที่ NAS ทั้งก้อนจะไม่เล่นเพลงเป็นพันๆ เพลงพร้อมกัน ส่วนชั้นแรกของโฟลเดอร์แชร์ (เช่น <i>MyMusic</i>) รีโมตจะถาม <span class="scr-t">เล่นทั้งหมด?</span> ก่อน และบอกจำนวนโฟลเดอร์และเพลงในนั้น</p>
+  <h3 id="search">ค้นหา</h3>
+  <p>เลือก <b>ค้นหา</b> แถวบนสุดของแหล่งเพลง เพื่อหาศิลปิน อัลบั้ม เพลง หรือเพลย์ลิสต์จากชื่อ ทั้งในห้องสมุดดนตรีและใน TIDAL (เฟิร์มแวร์ 1.1.11 ขึ้นไป)</p>
+  <div class="shots">
+    <figure><div class="shot"><img src="img/th/search-keys.png" alt="แป้นพิมพ์เกษมณี พิมพ์ คาราบาว แล้ว ผลสองแถวแรกอยู่ใต้แป้น" width="240" height="240" loading="lazy"></div><figcaption>พิมพ์ แล้วกดค้นหา</figcaption></figure>
+    <figure><div class="shot"><img src="img/th/search-sections.png" alt="ผลค้นหาแยกหมวด: ศิลปิน อัลบั้ม เพลง เพลย์ลิสต์ พร้อมจำนวน" width="240" height="240" loading="lazy"></div><figcaption>ผลแยกตามหมวด</figcaption></figure>
+    <figure><div class="shot"><img src="img/th/search-results.png" alt="อัลบั้มที่พบ แสดงเป็นปก ควายทอง ของคาราบาวถูกเลือก" width="240" height="240" loading="lazy"></div><figcaption>เปิดหมวด</figcaption></figure>
+  </div>
+  <ul class="plain">
+    <li><b>แป้นพิมพ์:</b> <kbd>ขึ้น</kbd> / <kbd>ลง</kbd> / <kbd>ซ้าย</kbd> / <kbd>ขวา</kbd> เลื่อนไปที่ปุ่ม <kbd>OK</kbd> พิมพ์ตัวนั้น กด <kbd>ซ้าย</kbd> ค้างเพื่อลบตัวสุดท้าย</li>
+    <li><b>แถวล่าง:</b> <span class="scr-t">ไทย</span> เปลี่ยนเป็นแป้นภาษาไทย (เกษมณี แบบเดียวกับในมือถือ ปุ่มลูกศรคือ Shift ใช้ได้ 1 ตัว) <span class="scr-t">ABC</span> กลับเป็นภาษาอังกฤษ <span class="scr-t">123</span> ตัวเลขและเครื่องหมาย ต่อด้วยเว้นวรรค ลบ และ <span class="scr-t">ค้นหา</span></li>
+    <li>ปุ่มสระและวรรณยุกต์แสดงบนตัว "อ" สีจาง ให้เห็นว่าจะไปอยู่ตรงไหนของตัวอักษร</li>
+    <li>เมื่อหยุดพิมพ์ (ตั้งแต่ 3 ตัวขึ้นไป) รีโมตจะค้นหาเอง และแสดงผล 2 แถวแรกใต้แป้นพิมพ์</li>
+    <li><span class="scr-t">ค้นหา</span> เปิดผลแยกตามหมวด: ศิลปิน อัลบั้ม เพลง และเพลย์ลิสต์ พร้อมจำนวนที่พบ (<b>+</b> = มีมากกว่าที่แสดง) <kbd>OK</kbd> เปิดหมวด แถวในหมวดใช้งานเหมือนรายการเพลงทั่วไป บรรทัดที่สองบอกว่ามาจาก <b>คลังเพลง</b> (ห้องสมุดดนตรีของคุณ) หรือ <b>TIDAL</b></li>
+    <li>กด <kbd>ซ้าย</kbd> ค้าง (หรือ <kbd>OK</kbd> ที่ <b>..</b>) เพื่อย้อนกลับ: จากอัลบั้มกลับมาที่ผลค้นหา แล้วไปหน้าหมวด แล้วกลับแป้นพิมพ์ โดยคำที่พิมพ์ไว้ยังอยู่ <kbd>เมนู</kbd> ที่แป้นพิมพ์กลับไปที่แหล่งเพลง</li>
+  </ul>
 </section>
 
 <!-- 09 -->

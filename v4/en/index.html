@@ -337,7 +337,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
       <div class="table-wrap">
         <table>
           <tr><td class="k">Music</td><td>Your music sources: Favourites, Playlists, Music Library, TIDAL and more (<a href="#music">section 08</a>)</td></tr>
-          <tr><td class="k">Games</td><td>Music Quest, Music Blaster and the sound switch (<a href="#games">section 10</a>)</td></tr>
+          <tr><td class="k">Games</td><td>Music Quest, Music Blaster, Music Road and the sound switch (<a href="#games">section 10</a>)</td></tr>
           <tr><td class="k">System</td><td>Control, Help, Options and Maintenance (<a href="#system">section 11</a>)</td></tr>
           <tr><td class="k">Playing</td><td>Back to Now playing</td></tr>
         </table>
@@ -412,6 +412,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
     <figure><div class="shot"><img src="../img/en/music-sources.png" alt="Music sources list: Favorites, Playlists, Music Library, Genres, Media Servers" width="240" height="240" loading="lazy"></div><figcaption>Music sources</figcaption></figure>
     <figure><div class="shot"><img src="../img/en/music-sources2.png" alt="End of the music sources: Last 100, Web Radio, TIDAL, Home" width="240" height="240" loading="lazy"></div><figcaption>The last row opens Home</figcaption></figure>
     <figure><div class="shot"><img src="../img/en/browse-albums.png" alt="Album list with covers and a TIDAL - Folder line under each name" width="240" height="240" loading="lazy"></div><figcaption>Lists with covers</figcaption></figure>
+    <figure><div class="shot"><img src="../img/en/browse-grid.png" alt="Browse: Grid, album covers in rows of three with the selected name in a green bar" width="240" height="240" loading="lazy"></div><figcaption>Browse: Grid</figcaption></figure>
     <figure><div class="shot"><img src="../img/en/album-tidal.png" alt="Album page from TIDAL: cover, artist, 10 tracks, Play All" width="240" height="240" loading="lazy"></div><figcaption>An album</figcaption></figure>
   </div>
   <div class="table-wrap">
@@ -428,7 +429,8 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
     <div class="txt">
       <h3>Cover peek</h3>
       <p>Hold <kbd>Right</kbd> on an album or folder to see its cover large, without opening it. Any key closes it. With <b>System › Options › Peek: Auto</b> the cover pops up by itself when you stop on a folder for a moment (list style only).</p>
-      <p><b>System › Options › Browse</b> switches between lists with covers (as above) and a plain text list that scrolls faster.</p>
+      <p><b>System › Options › Browse</b> has three styles: <b>Covers</b> (lists with a small cover on each row, as above, the default), <b>Grid</b> (covers in a 3 × 3 grid) and <b>List</b> (plain text that scrolls faster).</p>
+      <p>In the grid, <kbd>Up</kbd> / <kbd>Down</kbd> move one row and <kbd>Left</kbd> / <kbd>Right</kbd> one cover; hold <kbd>Left</kbd> to go back one level. A list where fewer than half the items have covers (for example the TIDAL categories) is shown as a list.</p>
     </div>
   </div>
   <h3>On an album page</h3>
@@ -460,10 +462,10 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
 <section id="games">
   <h2><span class="n">10</span>Games</h2>
   <div class="step">
-    <div><div class="shot"><img src="../img/en/games.png" alt="Games screen: Music Quest, Music Blaster, Sound: On, Back" width="240" height="240" loading="lazy"></div></div>
+    <div><div class="shot"><img src="../img/en/games.png" alt="Games screen: Music Quest, Music Blaster, Music Road, Sound: On" width="240" height="240" loading="lazy"></div></div>
     <div class="txt">
-      <p>Home › <b>Games</b>. Two games, plus <b>Sound</b> to switch the game beeps on or off. The setting is remembered.</p>
-      <p>In both games, <kbd>Menu</kbd> during play opens <b>Options</b> (resume, a new round, exit). On the end screen, <kbd>Menu</kbd> leaves the game.</p>
+      <p>Home › <b>Games</b>. Three games, plus <b>Sound</b> to switch the game sounds on or off. The setting is remembered. <kbd>Menu</kbd> goes back to Home.</p>
+      <p>In every game, <kbd>Menu</kbd> during play pauses it (resume, a new round, exit). On the end screen, <kbd>Menu</kbd> leaves the game.</p>
     </div>
   </div>
   <h3>Music Quest: guess the song title</h3>
@@ -498,6 +500,21 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
     <li>White note: 1 hit, 10 points. Green note (a pair): 2 hits, 25 points. Red note: do not shoot, it costs a life. A note that reaches the floor costs a life (on Easy: 5 points instead).</li>
     <li>The best score of each difficulty is saved. Music Blaster also works without a Volumio player.</li>
   </ul>
+  <h3>Music Road: race against the clock</h3>
+  <div class="shots">
+    <figure><div class="shot"><img src="../img/en/road-play.png" alt="Music Road: the car on a neon road with notes ahead, time and speed at the top" width="240" height="240" loading="lazy"></div><figcaption>Racing</figcaption></figure>
+    <figure><div class="shot"><img src="../img/en/road-pause.png" alt="Paused box: Resume, New game, Exit" width="240" height="240" loading="lazy"></div><figcaption>Menu: Paused</figcaption></figure>
+    <figure><div class="shot"><img src="../img/en/road-finish.png" alt="Finish box with the race time and the best time" width="240" height="240" loading="lazy"></div><figcaption>Finish</figcaption></figure>
+    <figure><div class="shot"><img src="../img/en/road-table.png" alt="Best times: the top 5 with initials, this run, Play again and Exit" width="240" height="240" loading="lazy"></div><figcaption>Best times</figcaption></figure>
+  </div>
+  <ul class="plain">
+    <li>A 3 km race on a neon highway after a 3-2-1 countdown. The car speeds up by itself: <kbd>Left</kbd> / <kbd>Right</kbd> steer, <kbd>Down</kbd> brakes. The clock runs until the finish line.</li>
+    <li>White note: a small turbo. Green note: a big turbo. Both give a burst of speed for a moment, with a flame from the exhaust.</li>
+    <li>Red note or another car: a crash. The car spins out of control for a moment and loses speed. Off the road it slows down, and a sharp bend taken too fast throws it outward.</li>
+    <li><kbd>Menu</kbd> during the race pauses it: Resume, New game or Exit.</li>
+    <li>The 5 best times are saved. When your time makes the list, enter 3 initials: <kbd>Down</kbd> = next letter (A → B → C), <kbd>Up</kbd> = previous, <kbd>Left</kbd> / <kbd>Right</kbd> move, <kbd>OK</kbd> saves. Then the best-times table offers Play again or Exit.</li>
+    <li>Each race plays a random classical tune that speeds up with the car. Music Road also works without a Volumio player (firmware 1.1.9 or later).</li>
+  </ul>
 </section>
 
 <!-- 11 -->
@@ -511,7 +528,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
   </div>
   <div class="shots">
     <figure><div class="shot"><img src="../img/en/sys-control.png" alt="Control: Volume, Queue, Clear queue, Exit" width="240" height="240" loading="lazy"></div><figcaption>Control</figcaption></figure>
-    <figure><div class="shot"><img src="../img/en/sys-options.png" alt="Options: Cover: Full, Peek: Hold R, Browse: Covers, Screen off: 60s, Exit" width="240" height="240" loading="lazy"></div><figcaption>Options</figcaption></figure>
+    <figure><div class="shot"><img src="../img/en/sys-options.png" alt="Options: Cover: Full, Peek: Hold R, Browse: Covers, Screen off: 120s, Exit" width="240" height="240" loading="lazy"></div><figcaption>Options</figcaption></figure>
     <figure><div class="shot"><img src="../img/en/sys-maint.png" alt="Maintenance: Info, Update, Wi-Fi setup, Select Volumio, Reboot, Shutdown" width="240" height="240" loading="lazy"></div><figcaption>Maintenance</figcaption></figure>
     <figure><div class="shot"><img src="../img/en/help-now.png" alt="Help: Now playing, a drawing of the keys with their jobs" width="240" height="240" loading="lazy"></div><figcaption>Help</figcaption></figure>
   </div>
@@ -522,10 +539,10 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
       <tr><td></td><td>Queue</td><td>Show the queue (same as holding Up on Now playing)</td></tr>
       <tr><td></td><td>Clear queue</td><td>Empty the Volumio queue (asks first)</td></tr>
       <tr><td class="k">Help</td><td>—</td><td>A page per screen: the keys first, then <kbd>Down</kbd> for the hold keys. <kbd>Left</kbd> / <kbd>Right</kbd> switch pages. In Thai when Volumio is set to Thai.</td></tr>
-      <tr><td class="k">Options</td><td>Cover</td><td>Cover on Now playing: Full, Large, Small or Off</td></tr>
+      <tr><td class="k">Options</td><td>Cover</td><td>Cover on Now playing: Full (default), Large, Small or Off</td></tr>
       <tr><td></td><td>Peek</td><td>Cover peek in lists: Hold R, or Auto</td></tr>
-      <tr><td></td><td>Browse</td><td>Lists with covers, or a plain text list</td></tr>
-      <tr><td></td><td>Screen off</td><td>How long until the screen goes off when no key is pressed: 30, 60 (default), 90 or 120 seconds (firmware 1.1.5 or later)</td></tr>
+      <tr><td></td><td>Browse</td><td>Covers (default), Grid or List (<a href="#music">section 08</a>; Grid from firmware 1.1.8)</td></tr>
+      <tr><td></td><td>Screen off</td><td>How long until the screen goes off when no key is pressed: 30, 60, 90 or 120 seconds (default; firmware 1.1.5 or later)</td></tr>
       <tr><td class="k">Maintenance</td><td>Info</td><td>Firmware, battery, Wi-Fi, signal, IP address and the remote's ID</td></tr>
       <tr><td></td><td>Update</td><td>Check for new firmware (<a href="#update">section 12</a>)</td></tr>
       <tr><td></td><td>Wi-Fi setup</td><td>Join a new network (<a href="#wifi">section 03</a>)</td></tr>
@@ -607,12 +624,12 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
   <div class="table-wrap">
     <table>
       <tr><th>No key pressed for</th><th>What happens</th><th>To wake</th></tr>
-      <tr><td class="k">60 seconds</td><td>Screen off; still connected to Volumio (set 30–120 seconds in System › Options › Screen off)</td><td>Press any key once; the screen turns on</td></tr>
-      <tr><td class="k">2½ minutes</td><td>Light sleep; Wi-Fi off to save battery</td><td>Press any key; it reconnects in 2–3 seconds</td></tr>
-      <tr><td class="k">3½ minutes</td><td>Deep sleep</td><td>Press any key; the remote starts again in a few seconds</td></tr>
+      <tr><td class="k">2 minutes</td><td>Screen off; still connected to Volumio (set 30–120 seconds in System › Options › Screen off)</td><td>Press any key once; the screen turns on</td></tr>
+      <tr><td class="k">3½ minutes</td><td>Light sleep; Wi-Fi off to save battery</td><td>Press any key; it reconnects in 2–3 seconds</td></tr>
+      <tr><td class="k">4½ minutes</td><td>Deep sleep</td><td>Press any key; the remote starts again in a few seconds</td></tr>
     </table>
   </div>
-  <p>The wake-up press only turns the screen on and sends nothing to Volumio, so it never skips or pauses a track by accident. The times above use the default screen off of 60 seconds. If you change it, sleep moves with it: light sleep 1½ minutes after the screen goes off, deep sleep 1 minute after that. If Volumio cannot be reached, the remote sleeps on the same schedule instead of searching until the battery is empty.</p>
+  <p>The wake-up press only turns the screen on and sends nothing to Volumio, so it never skips or pauses a track by accident. The times above use the default screen off of 120 seconds. If you change it, sleep moves with it: light sleep 1½ minutes after the screen goes off, deep sleep 1 minute after that. If Volumio cannot be reached, the remote sleeps on the same schedule instead of searching until the battery is empty.</p>
   <h3>Battery levels</h3>
   <div class="table-wrap">
     <table>

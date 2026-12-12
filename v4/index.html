@@ -335,7 +335,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
       <div class="table-wrap">
         <table>
           <tr><td class="k">เพลง</td><td>แหล่งเพลงของคุณ: รายการโปรด เพลย์ลิสต์ ห้องสมุดดนตรี TIDAL และอื่นๆ (<a href="#music">หัวข้อ 08</a>)</td></tr>
-          <tr><td class="k">เกม</td><td>Music Quest, Music Blaster และเปิดปิดเสียงเกม (<a href="#games">หัวข้อ 10</a>)</td></tr>
+          <tr><td class="k">เกม</td><td>Music Quest, Music Blaster, Music Road และเปิดปิดเสียงเกม (<a href="#games">หัวข้อ 10</a>)</td></tr>
           <tr><td class="k">ระบบ</td><td>ควบคุม วิธีใช้ ตัวเลือก และบำรุงรักษา (<a href="#system">หัวข้อ 11</a>)</td></tr>
           <tr><td class="k">กำลังเล่น</td><td>กลับหน้าเล่นเพลง</td></tr>
         </table>
@@ -410,6 +410,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
     <figure><div class="shot"><img src="img/th/music-sources.png" alt="รายการแหล่งเพลง: รายการโปรด เพลย์ลิสต์ ห้องสมุดดนตรี ประเภท Media Servers" width="240" height="240" loading="lazy"></div><figcaption>แหล่งเพลง</figcaption></figure>
     <figure><div class="shot"><img src="img/th/music-sources2.png" alt="ท้ายรายการแหล่งเพลง: ล่าสุด 100 เว็บวิทยุ TIDAL หน้าหลัก" width="240" height="240" loading="lazy"></div><figcaption>แถวสุดท้ายไปหน้าหลัก</figcaption></figure>
     <figure><div class="shot"><img src="img/th/browse-albums.png" alt="รายการอัลบั้มพร้อมปก ใต้ชื่อมี TIDAL - โฟลเดอร์" width="240" height="240" loading="lazy"></div><figcaption>รายการแบบมีปก</figcaption></figure>
+    <figure><div class="shot"><img src="img/th/browse-grid.png" alt="รายการแบบตาราง ปกอัลบั้มแถวละ 3 ชื่อที่เลือกอยู่ในแถบเขียว" width="240" height="240" loading="lazy"></div><figcaption>รายการ: ตาราง</figcaption></figure>
     <figure><div class="shot"><img src="img/th/album-tidal.png" alt="หน้าอัลบั้มจาก TIDAL: ปก ศิลปิน 10 เพลง เล่นทั้งหมด" width="240" height="240" loading="lazy"></div><figcaption>หน้าอัลบั้ม</figcaption></figure>
   </div>
   <div class="table-wrap">
@@ -426,7 +427,8 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
     <div class="txt">
       <h3>ดูปก</h3>
       <p>กด <kbd>ขวา</kbd> ค้างที่อัลบั้มหรือโฟลเดอร์ เพื่อดูปกขนาดใหญ่โดยไม่ต้องเปิด กดปุ่มไหนก็ได้เพื่อปิด ถ้าตั้ง <b>ระบบ › ตัวเลือก › ดูปก: อัตโนมัติ</b> ปกจะขึ้นเองเมื่อหยุดที่โฟลเดอร์สักครู่ (ใช้กับรายการแบบข้อความเท่านั้น)</p>
-      <p><b>ระบบ › ตัวเลือก › รายการ</b> สลับระหว่างรายการแบบมีปก (ตามภาพด้านบน) กับรายการแบบข้อความที่เลื่อนได้เร็วกว่า</p>
+      <p><b>ระบบ › ตัวเลือก › รายการ</b> มี 3 แบบ: <b>มีปก</b> (ปกเล็กหน้าทุกแถว ตามภาพด้านบน เป็นค่าเริ่มต้น) <b>ตาราง</b> (ปกเรียงเป็นตาราง 3 × 3) และ<b>ข้อความ</b> (ไม่มีปก เลื่อนได้เร็วกว่า)</p>
+      <p>ในแบบตาราง <kbd>ขึ้น</kbd> / <kbd>ลง</kbd> เลื่อนทีละแถว <kbd>ซ้าย</kbd> / <kbd>ขวา</kbd> เลื่อนทีละปก กด <kbd>ซ้าย</kbd> ค้างเพื่อย้อนกลับ 1 ชั้น รายการที่มีปกไม่ถึงครึ่ง (เช่น หมวดของ TIDAL) จะแสดงเป็นรายการตามปกติ</p>
     </div>
   </div>
   <h3>ในหน้าอัลบั้ม</h3>
@@ -458,10 +460,10 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
 <section id="games">
   <h2><span class="n">10</span>เกม</h2>
   <div class="step">
-    <div><div class="shot"><img src="img/th/games.png" alt="หน้าเกม: Music Quest, Music Blaster, เสียง: เปิด, กลับ" width="240" height="240" loading="lazy"></div></div>
+    <div><div class="shot"><img src="img/th/games.png" alt="หน้าเกม: Music Quest, Music Blaster, Music Road, เสียง: เปิด" width="240" height="240" loading="lazy"></div></div>
     <div class="txt">
-      <p>หน้าหลัก › <b>เกม</b> มี 2 เกม และ <b>เสียง</b> สำหรับเปิดปิดเสียงเกม รีโมตจำค่านี้ไว้</p>
-      <p>ทั้งสองเกม กด <kbd>เมนู</kbd> ระหว่างเล่นเพื่อเปิด<b>ตัวเลือก</b> (เล่นต่อ รอบใหม่ ออก) ที่หน้าจบเกม กด <kbd>เมนู</kbd> เพื่อออกจากเกม</p>
+      <p>หน้าหลัก › <b>เกม</b> มี 3 เกม และ <b>เสียง</b> สำหรับเปิดปิดเสียงเกม รีโมตจำค่านี้ไว้ กด <kbd>เมนู</kbd> เพื่อกลับหน้าหลัก</p>
+      <p>ทุกเกม กด <kbd>เมนู</kbd> ระหว่างเล่นเพื่อหยุดชั่วคราว (เล่นต่อ รอบใหม่ ออก) ที่หน้าจบเกม กด <kbd>เมนู</kbd> เพื่อออกจากเกม</p>
     </div>
   </div>
   <h3>Music Quest: ทายชื่อเพลง</h3>
@@ -496,6 +498,21 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
     <li>โน้ตขาว: ยิง 1 นัด ได้ 10 แต้ม โน้ตเขียว (คู่): ยิง 2 นัด ได้ 25 แต้ม โน้ตแดง: ห้ามยิง โดนแล้วเสียชีวิต โน้ตที่หลุดถึงพื้นเสียชีวิต (ระดับง่าย: หัก 5 แต้มแทน)</li>
     <li>รีโมตเก็บคะแนนสูงสุดของแต่ละระดับไว้ Music Blaster เล่นได้แม้ไม่มีเครื่อง Volumio</li>
   </ul>
+  <h3>Music Road: แข่งจับเวลา</h3>
+  <div class="shots">
+    <figure><div class="shot"><img src="img/th/road-play.png" alt="Music Road: รถบนถนนนีออน มีโน้ตข้างหน้า เวลาและความเร็วด้านบน" width="240" height="240" loading="lazy"></div><figcaption>ระหว่างแข่ง</figcaption></figure>
+    <figure><div class="shot"><img src="img/th/road-pause.png" alt="กล่องหยุดชั่วคราว: เล่นต่อ เกมใหม่ ออก" width="240" height="240" loading="lazy"></div><figcaption>เมนู: หยุดชั่วคราว</figcaption></figure>
+    <figure><div class="shot"><img src="img/th/road-finish.png" alt="กล่องเส้นชัย เวลาที่ทำได้และเวลาดีที่สุด" width="240" height="240" loading="lazy"></div><figcaption>เข้าเส้นชัย</figcaption></figure>
+    <figure><div class="shot"><img src="img/th/road-table.png" alt="อันดับเวลา 5 อันดับพร้อมชื่อย่อ เวลารอบนี้ ปุ่มเล่นอีกและออก" width="240" height="240" loading="lazy"></div><figcaption>อันดับเวลา</figcaption></figure>
+  </div>
+  <ul class="plain">
+    <li>แข่งระยะทาง 3 กม. บนทางด่วนแสงนีออน เริ่มหลังนับถอยหลัง 3-2-1 รถเร่งเอง <kbd>ซ้าย</kbd> / <kbd>ขวา</kbd> เลี้ยว <kbd>ลง</kbd> เบรก นาฬิกาเดินจนถึงเส้นชัย</li>
+    <li>โน้ตขาว: เทอร์โบเล็ก โน้ตเขียว: เทอร์โบใหญ่ รถจะเร็วขึ้นชั่วครู่ และมีไฟพ่นออกจากท่อไอเสีย</li>
+    <li>ชนโน้ตแดงหรือรถคันอื่น: รถหมุนเสียการควบคุมชั่วครู่และความเร็วตก ออกนอกถนนรถจะช้าลง และเข้าโค้งแรงเร็วเกินไปรถจะหลุดออกนอกโค้ง</li>
+    <li>กด <kbd>เมนู</kbd> ระหว่างแข่งเพื่อหยุดชั่วคราว: เล่นต่อ เกมใหม่ หรือออก</li>
+    <li>รีโมตเก็บเวลาดีที่สุด 5 อันดับ ถ้าเวลาติดอันดับ ให้ใส่ชื่อย่อ 3 ตัวอักษร: <kbd>ลง</kbd> = ตัวถัดไป (A → B → C) <kbd>ขึ้น</kbd> = ตัวก่อนหน้า <kbd>ซ้าย</kbd> / <kbd>ขวา</kbd> เลื่อนช่อง <kbd>OK</kbd> บันทึก จากนั้นจะขึ้นตารางอันดับ ให้เลือกเล่นอีกครั้งหรือออก</li>
+    <li>แต่ละรอบสุ่มเพลงคลาสสิกมาเล่น และเพลงเร็วขึ้นตามความเร็วรถ Music Road เล่นได้แม้ไม่มีเครื่อง Volumio (เฟิร์มแวร์ 1.1.9 ขึ้นไป)</li>
+  </ul>
 </section>
 
 <!-- 11 -->
@@ -509,7 +526,7 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
   </div>
   <div class="shots">
     <figure><div class="shot"><img src="img/th/sys-control.png" alt="ควบคุม: ระดับเสียง คิวเพลง ล้างคิว ออก" width="240" height="240" loading="lazy"></div><figcaption>ควบคุม</figcaption></figure>
-    <figure><div class="shot"><img src="img/th/sys-options.png" alt="ตัวเลือก: ปก: เต็มจอ ดูปก: ค้างขวา รายการ: มีปก จอดับ: 60 วิ ออก" width="240" height="240" loading="lazy"></div><figcaption>ตัวเลือก</figcaption></figure>
+    <figure><div class="shot"><img src="img/th/sys-options.png" alt="ตัวเลือก: ปก: เต็มจอ ดูปก: ค้างขวา รายการ: มีปก จอดับ: 120 วิ ออก" width="240" height="240" loading="lazy"></div><figcaption>ตัวเลือก</figcaption></figure>
     <figure><div class="shot"><img src="img/th/sys-maint.png" alt="บำรุงรักษา: ข้อมูลเครื่อง อัปเดต ตั้งค่า Wi-Fi เลือก Volumio รีบูต Volumio ปิด Volumio" width="240" height="240" loading="lazy"></div><figcaption>บำรุงรักษา</figcaption></figure>
     <figure><div class="shot"><img src="img/th/help-now.png" alt="วิธีใช้: หน้าเล่นเพลง ภาพปุ่มพร้อมหน้าที่" width="240" height="240" loading="lazy"></div><figcaption>วิธีใช้</figcaption></figure>
   </div>
@@ -520,10 +537,10 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
       <tr><td></td><td>คิวเพลง</td><td>ดูคิวเพลง (เหมือนกด ขึ้น ค้างที่หน้าเล่นเพลง)</td></tr>
       <tr><td></td><td>ล้างคิว</td><td>ลบเพลงทั้งหมดในคิวของ Volumio (ถามก่อน)</td></tr>
       <tr><td class="k">วิธีใช้</td><td>—</td><td>หนึ่งหน้าต่อหนึ่งหน้าจอ: ภาพปุ่มก่อน แล้วกด <kbd>ลง</kbd> เพื่อดูปุ่มที่กดค้าง <kbd>ซ้าย</kbd> / <kbd>ขวา</kbd> เปลี่ยนหน้า เป็นภาษาไทยเมื่อตั้ง Volumio เป็นภาษาไทย</td></tr>
-      <tr><td class="k">ตัวเลือก</td><td>ปก</td><td>ปกที่หน้าเล่นเพลง: เต็มจอ ใหญ่ เล็ก หรือปิด</td></tr>
+      <tr><td class="k">ตัวเลือก</td><td>ปก</td><td>ปกที่หน้าเล่นเพลง: เต็มจอ (ค่าเริ่มต้น) ใหญ่ เล็ก หรือปิด</td></tr>
       <tr><td></td><td>ดูปก</td><td>ดูปกในรายการ: ค้างขวา หรืออัตโนมัติ</td></tr>
-      <tr><td></td><td>รายการ</td><td>รายการแบบมีปก หรือแบบข้อความ</td></tr>
-      <tr><td></td><td>จอดับ</td><td>เวลาที่จอดับเมื่อไม่ได้กดปุ่ม: 30, 60 (ค่าเริ่มต้น), 90 หรือ 120 วินาที (เฟิร์มแวร์ 1.1.5 ขึ้นไป)</td></tr>
+      <tr><td></td><td>รายการ</td><td>มีปก (ค่าเริ่มต้น) ตาราง หรือข้อความ (<a href="#music">หัวข้อ 08</a> ตารางมีตั้งแต่เฟิร์มแวร์ 1.1.8)</td></tr>
+      <tr><td></td><td>จอดับ</td><td>เวลาที่จอดับเมื่อไม่ได้กดปุ่ม: 30, 60, 90 หรือ 120 วินาที (ค่าเริ่มต้น) (เฟิร์มแวร์ 1.1.5 ขึ้นไป)</td></tr>
       <tr><td class="k">บำรุงรักษา</td><td>ข้อมูลเครื่อง</td><td>เฟิร์มแวร์ แบต Wi-Fi สัญญาณ IP และ ID ของรีโมต</td></tr>
       <tr><td></td><td>อัปเดต</td><td>ตรวจเฟิร์มแวร์ใหม่ (<a href="#update">หัวข้อ 12</a>)</td></tr>
       <tr><td></td><td>ตั้งค่า Wi-Fi</td><td>ต่อ Wi-Fi วงใหม่ (<a href="#wifi">หัวข้อ 03</a>)</td></tr>
@@ -605,12 +622,12 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
   <div class="table-wrap">
     <table>
       <tr><th>ไม่ได้กดปุ่มนาน</th><th>เกิดอะไรขึ้น</th><th>วิธีปลุก</th></tr>
-      <tr><td class="k">60 วินาที</td><td>จอดับ ยังต่อ Volumio อยู่ (ตั้งได้ 30–120 วินาที ใน ระบบ › ตัวเลือก › จอดับ)</td><td>กดปุ่มไหนก็ได้ 1 ครั้ง จอจะติด</td></tr>
-      <tr><td class="k">2 นาทีครึ่ง</td><td>พักเครื่องแบบเบา ปิด Wi-Fi เพื่อประหยัดแบต</td><td>กดปุ่มไหนก็ได้ ต่อใหม่ใน 2–3 วินาที</td></tr>
-      <tr><td class="k">3 นาทีครึ่ง</td><td>พักเครื่องแบบลึก</td><td>กดปุ่มไหนก็ได้ เครื่องเริ่มใหม่ในไม่กี่วินาที</td></tr>
+      <tr><td class="k">2 นาที</td><td>จอดับ ยังต่อ Volumio อยู่ (ตั้งได้ 30–120 วินาที ใน ระบบ › ตัวเลือก › จอดับ)</td><td>กดปุ่มไหนก็ได้ 1 ครั้ง จอจะติด</td></tr>
+      <tr><td class="k">3 นาทีครึ่ง</td><td>พักเครื่องแบบเบา ปิด Wi-Fi เพื่อประหยัดแบต</td><td>กดปุ่มไหนก็ได้ ต่อใหม่ใน 2–3 วินาที</td></tr>
+      <tr><td class="k">4 นาทีครึ่ง</td><td>พักเครื่องแบบลึก</td><td>กดปุ่มไหนก็ได้ เครื่องเริ่มใหม่ในไม่กี่วินาที</td></tr>
     </table>
   </div>
-  <p>การกดเพื่อปลุกแค่เปิดจอ ไม่ส่งคำสั่งไปที่ Volumio จึงไม่เผลอข้ามเพลงหรือหยุดเพลง เวลาในตารางเป็นค่าเริ่มต้น (จอดับ 60 วินาที) ถ้าเปลี่ยนเวลาจอดับ การพักเครื่องจะเลื่อนตาม คือพักแบบเบา 1 นาทีครึ่งหลังจอดับ และพักแบบลึกอีก 1 นาทีต่อมา ถ้าต่อ Volumio ไม่ได้ รีโมตก็จะพักตามเวลาเดียวกัน ไม่ค้นหาไปจนแบตหมด</p>
+  <p>การกดเพื่อปลุกแค่เปิดจอ ไม่ส่งคำสั่งไปที่ Volumio จึงไม่เผลอข้ามเพลงหรือหยุดเพลง เวลาในตารางเป็นค่าเริ่มต้น (จอดับ 120 วินาที) ถ้าเปลี่ยนเวลาจอดับ การพักเครื่องจะเลื่อนตาม คือพักแบบเบา 1 นาทีครึ่งหลังจอดับ และพักแบบลึกอีก 1 นาทีต่อมา ถ้าต่อ Volumio ไม่ได้ รีโมตก็จะพักตามเวลาเดียวกัน ไม่ค้นหาไปจนแบตหมด</p>
   <h3>ระดับแบต</h3>
   <div class="table-wrap">
     <table>
